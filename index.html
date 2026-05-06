@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КапРем · СВПД · Хаб валидации проектной документации</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;--surface:#ffffff;--surface-2:#f1f5f9;--surface-3:#fafbfd;
+  --border:#e4e9f0;--border-2:#d8dfe8;--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;
+  --orange:#f97316;--cyan:#0891b2;--green:#16a34a;--green-bg:#dcfce7;
+  --amber:#d97706;--amber-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2;
+  --purple:#7c3aed;--purple-bg:#ede9fe;--blue:#2563eb;--blue-bg:#dbeafe;
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Golos Text',-apple-system,sans-serif;
+  font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+.app{max-width:1280px;margin:0 auto;padding:40px 28px 80px}
+
+/* ─── HEADER ─── */
+.hero{margin-bottom:40px}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.brand-mark{
+  width:48px;height:48px;border-radius:13px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Unbounded',sans-serif;font-weight:900;color:#fff;font-size:20px;
+}
+.brand-text{display:flex;flex-direction:column;gap:2px}
+.brand-name{font-family:'Unbounded',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-2);text-transform:uppercase;letter-spacing:.12em}
+
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.16em;margin-bottom:12px;font-weight:700}
+h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:42px;letter-spacing:-.025em;line-height:1.1;margin-bottom:16px;max-width:850px}
+h1 .accent{
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-subtitle{color:var(--text-2);font-size:16px;max-width:780px;line-height:1.55}
+
+/* ─── INTRO STATS ─── */
+.intro-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-top:32px;
+}
+.istat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;
+}
+.istat-l{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;
+}
+.istat-v{
+  font-family:'Unbounded',sans-serif;font-weight:800;font-size:28px;
+  letter-spacing:-.02em;line-height:1;margin-top:6px;color:var(--text);
+}
+.istat-h{font-size:11.5px;color:var(--text-2);margin-top:5px}
+
+/* ─── SECTION HEADERS ─── */
+.section{margin-top:56px}
+.section-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.section-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.015em}
+.section-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+
+/* ─── OBJECT CARDS ─── */
+.objects{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.obj-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:24px 26px;display:flex;flex-direction:column;gap:16px;
+  transition:all .15s;position:relative;overflow:hidden;
+}
+.obj-card:hover{
+  border-color:var(--border-2);
+  box-shadow:0 8px 24px -8px rgba(15,23,42,.08);
+}
+
+.obj-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+}
+.obj-k61::before{background:var(--amber)}
+.obj-lav::before{background:var(--green)}
+.obj-k82::before{background:var(--cyan)}
+
+.obj-num{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;
+}
+.obj-addr{
+  font-family:'Unbounded',sans-serif;font-weight:800;font-size:20px;
+  letter-spacing:-.015em;line-height:1.15;
+}
+.obj-summary{
+  font-size:13px;color:var(--text-2);line-height:1.5;
+}
+
+.obj-meta{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;
+  padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.obj-mr{display:flex;flex-direction:column;gap:2px}
+.obj-mr-l{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.obj-mr-v{font-size:13px;color:var(--text);font-weight:600}
+
+.obj-cov{
+  display:flex;align-items:center;gap:14px;
+}
+.obj-cov-bar{
+  flex:1;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;position:relative;
+}
+.obj-cov-fill{height:100%;border-radius:4px;transition:width .3s}
+.obj-k61 .obj-cov-fill{background:var(--amber);width:48%}
+.obj-lav .obj-cov-fill{background:var(--green);width:85%}
+.obj-k82 .obj-cov-fill{background:var(--cyan);width:78%}
+
+.obj-cov-pct{
+  font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;
+  width:60px;text-align:right;
+}
+.obj-k61 .obj-cov-pct{color:var(--amber)}
+.obj-lav .obj-cov-pct{color:var(--green)}
+.obj-k82 .obj-cov-pct{color:var(--cyan)}
+
+/* ─── ACTION BUTTONS ─── */
+.obj-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 16px;border-radius:11px;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.06em;
+  text-decoration:none;
+  transition:all .12s;
+  border:1px solid;
+  cursor:pointer;
+}
+.btn-svpd{
+  background:var(--text);color:#fff;border-color:var(--text);
+}
+.btn-svpd:hover{background:#000;border-color:#000}
+
+.btn-floor{
+  background:var(--surface);color:var(--text);border-color:var(--border-2);
+}
+.btn-floor:hover{background:var(--surface-2);border-color:var(--text-3)}
+
+.btn-icon{
+  width:14px;height:14px;display:inline-flex;
+}
+
+/* ─── BANNER WITH SHARING INFO ─── */
+.share-banner{
+  margin-top:48px;
+  background:linear-gradient(135deg,#ede9fe,#dbeafe);
+  border:1px solid #c4b5fd;border-radius:16px;
+  padding:24px 28px;
+}
+.share-title{
+  font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;
+  color:#5b21b6;margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.share-title::before{
+  content:'⚡';font-size:18px;
+}
+.share-body{font-size:13.5px;color:#5b21b6;line-height:1.6;max-width:780px}
+.share-body strong{color:#4c1d95}
+.share-body code{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  background:rgba(255,255,255,.6);padding:2px 7px;border-radius:5px;
+  color:#4c1d95;font-weight:600;
+}
+
+/* ─── COMPARISON TABLE ─── */
+.compare{
+  margin-top:32px;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:24px 28px;
+}
+.compare-title{
+  font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;letter-spacing:-.01em;
+  margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.compare-title::before{
+  content:'';width:6px;height:18px;background:var(--purple);border-radius:3px;
+}
+.compare-table{width:100%;border-collapse:collapse;font-size:13px}
+.compare-table th{
+  text-align:left;padding:10px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;
+  border-bottom:1px solid var(--border);
+}
+.compare-table td{
+  padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text);
+}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .col-name{font-weight:600}
+.compare-table .pct-cell{font-family:'JetBrains Mono',monospace;font-weight:700}
+.pct-cell.high{color:var(--green)}
+.pct-cell.mid{color:var(--cyan)}
+.pct-cell.low{color:var(--amber)}
+
+/* ─── FOOTER ─── */
+.footer{
+  margin-top:60px;padding-top:24px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);
+}
+.footer a{color:var(--text-2);text-decoration:none;font-weight:600}
+.footer a:hover{color:var(--text)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  h1{font-size:32px}
+  .objects{grid-template-columns:1fr;gap:14px}
+  .intro-stats{grid-template-columns:repeat(2,1fr)}
+  .compare-table{font-size:12px}
+  .compare-table th,.compare-table td{padding:8px 10px}
+}
+@media(max-width:520px){
+  .obj-actions{grid-template-columns:1fr}
+  .obj-meta{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <header class="hero">
+    <div class="brand-row">
+      <div class="brand-mark">К</div>
+      <div class="brand-text">
+        <div class="brand-name">КапРем · СВПД</div>
+        <div class="brand-sub">Система валидации проектной документации</div>
+      </div>
+    </div>
+
+    <div class="kicker">Кросс-валидация ТЗК ↔ КР · Прототип</div>
+    <h1>Хаб проверки <span class="accent">проектной документации</span> по объектам капитального ремонта</h1>
+    <p class="hero-subtitle">
+      Сопоставление ведомостей дефектов из ТЗК с конструктивными решениями раздела КР проектной документации. Каждый объект имеет два инструмента: <strong style="color:var(--text)">валидатор</strong> (текстовое сопоставление по позициям) и <strong style="color:var(--text)">план этажа</strong> (визуальная карта дефектов и работ по осям).
+    </p>
+
+    <!-- Intro stats -->
+    <div class="intro-stats">
+      <div class="istat">
+        <div class="istat-l">Объектов</div>
+        <div class="istat-v">3</div>
+        <div class="istat-h">МКД, г. Мариуполь</div>
+      </div>
+      <div class="istat">
+        <div class="istat-l">Прототипов</div>
+        <div class="istat-v">6</div>
+        <div class="istat-h">3 валидатора + 3 плана</div>
+      </div>
+      <div class="istat">
+        <div class="istat-l">Позиций ТЗК</div>
+        <div class="istat-v">51</div>
+        <div class="istat-h">проверено сопоставлений</div>
+      </div>
+      <div class="istat">
+        <div class="istat-l">Среднее покрытие</div>
+        <div class="istat-v">~70%</div>
+        <div class="istat-h">по 3 объектам</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ ОБЪЕКТЫ ═══════════════ -->
+  <div class="section">
+    <div class="section-hdr">
+      <h2 class="section-title">Объекты</h2>
+      <span class="section-meta">Выбери адрес и инструмент</span>
+    </div>
+
+    <div class="objects">
+
+      <!-- Киевская 61 -->
+      <div class="obj-card obj-k61">
+        <div>
+          <div class="obj-num">Объект №1</div>
+          <div class="obj-addr">ул.&nbsp;Киевская, 61</div>
+        </div>
+        <div class="obj-summary">
+          Панельный 9-эт. дом серии 1-464Д, 4 подъезда. Самый сложный кейс: версионный разрыв ~10 месяцев между ТЗК и КР, прямое противоречие по фундаментам, термическое и динамическое воздействие.
+        </div>
+        <div class="obj-meta">
+          <div class="obj-mr"><span class="obj-mr-l">Серия</span><span class="obj-mr-v">1-464Д</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Габариты</span><span class="obj-mr-v">89,4 × 13,6 м</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Шифр ТЗК</span><span class="obj-mr-v">98/22-СК-ТЗ</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Шифр КР</span><span class="obj-mr-v">14/03-25-1-КР</span></div>
+        </div>
+        <div>
+          <div class="obj-mr-l" style="margin-bottom:6px">Соответствие ТЗК ↔ КР</div>
+          <div class="obj-cov">
+            <div class="obj-cov-bar"><div class="obj-cov-fill"></div></div>
+            <div class="obj-cov-pct">~48%</div>
+          </div>
+        </div>
+        <div class="obj-actions">
+          <a href="svpd-validator-k61.html" class="btn btn-svpd">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            СВПД
+          </a>
+          <a href="floor-plan-k61.html" class="btn btn-floor">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            План
+          </a>
+        </div>
+      </div>
+
+      <!-- Лавицкого 21 -->
+      <div class="obj-card obj-lav">
+        <div>
+          <div class="obj-num">Объект №2</div>
+          <div class="obj-addr">ул.&nbsp;Лавицкого, 21</div>
+        </div>
+        <div class="obj-summary">
+          Каркасное связевое здание серии ИИ-04, 9 эт., 2 подъезда. Эталонный кейс: версии ТЗК и КР синхронизированы, системный подход через типовую серию ИИ-04, точечные пропуски (балконная плита 22-23/Г-В).
+        </div>
+        <div class="obj-meta">
+          <div class="obj-mr"><span class="obj-mr-l">Серия</span><span class="obj-mr-v">ИИ-04</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Габариты</span><span class="obj-mr-v">20,3 × 42,3 м</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Шифр ТЗК</span><span class="obj-mr-v">340/22-СК-ТЗ</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Шифр КР</span><span class="obj-mr-v">АСГ-22-Л-21-КР</span></div>
+        </div>
+        <div>
+          <div class="obj-mr-l" style="margin-bottom:6px">Соответствие ТЗК ↔ КР</div>
+          <div class="obj-cov">
+            <div class="obj-cov-bar"><div class="obj-cov-fill"></div></div>
+            <div class="obj-cov-pct">~85%</div>
+          </div>
+        </div>
+        <div class="obj-actions">
+          <a href="svpd-validator-lav21.html" class="btn btn-svpd">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            СВПД
+          </a>
+          <a href="floor-plan-lav21.html" class="btn btn-floor">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            План
+          </a>
+        </div>
+      </div>
+
+      <!-- Киевская 82 -->
+      <div class="obj-card obj-k82">
+        <div>
+          <div class="obj-num">Объект №3</div>
+          <div class="obj-addr">ул.&nbsp;Киевская, 82</div>
+        </div>
+        <div class="obj-summary">
+          Панельный 9-эт. дом серии 1-464Д модифиц., 4 подъезда (89&nbsp;м длиной). Кейс с внутренним противоречием в тексте КР по теплозащите. Графика КР отсканирована (без текстового слоя).
+        </div>
+        <div class="obj-meta">
+          <div class="obj-mr"><span class="obj-mr-l">Серия</span><span class="obj-mr-v">1-464Д мод.</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Габариты</span><span class="obj-mr-v">89,4 × 13,6 м</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Шифр ТЗК</span><span class="obj-mr-v">109/22-СК-ТЗ</span></div>
+          <div class="obj-mr"><span class="obj-mr-l">Шифр КР</span><span class="obj-mr-v">Т2-3-2022-14-КР</span></div>
+        </div>
+        <div>
+          <div class="obj-mr-l" style="margin-bottom:6px">Соответствие ТЗК ↔ КР</div>
+          <div class="obj-cov">
+            <div class="obj-cov-bar"><div class="obj-cov-fill"></div></div>
+            <div class="obj-cov-pct">~78%</div>
+          </div>
+        </div>
+        <div class="obj-actions">
+          <a href="svpd-validator-k82.html" class="btn btn-svpd">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            СВПД
+          </a>
+          <a href="floor-plan-k82.html" class="btn btn-floor">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            План
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ COMPARISON TABLE ═══════════════ -->
+  <div class="compare">
+    <div class="compare-title">Сравнительная таблица объектов</div>
+    <div style="overflow-x:auto">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Киевская 61</th>
+          <th>Лавицкого 21</th>
+          <th>Киевская 82</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-name">Покрытие ТЗК ↔ КР</td>
+          <td class="pct-cell low">~48%</td>
+          <td class="pct-cell high">~85%</td>
+          <td class="pct-cell mid">~78%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Соответствует</td>
+          <td>8 / 23</td>
+          <td>10 / 14</td>
+          <td>9 / 14</td>
+        </tr>
+        <tr>
+          <td class="col-name">Конструктивная схема</td>
+          <td>Панельное</td>
+          <td>Каркасное связевое</td>
+          <td>Панельное</td>
+        </tr>
+        <tr>
+          <td class="col-name">Серия</td>
+          <td>1-464Д</td>
+          <td>ИИ-04</td>
+          <td>1-464Д модиф.</td>
+        </tr>
+        <tr>
+          <td class="col-name">Число этажей / подъездов</td>
+          <td>9 / 4</td>
+          <td>9 / 2</td>
+          <td>9 / 4</td>
+        </tr>
+        <tr>
+          <td class="col-name">Версионный разрыв</td>
+          <td style="color:var(--red);font-weight:600">~10 месяцев</td>
+          <td style="color:var(--green);font-weight:600">~1 месяц</td>
+          <td style="color:var(--green);font-weight:600">синхронно</td>
+        </tr>
+        <tr>
+          <td class="col-name">Графика КР</td>
+          <td>Электронная</td>
+          <td>Электронная</td>
+          <td style="color:var(--amber);font-weight:600">Отсканирована (OCR)</td>
+        </tr>
+        <tr>
+          <td class="col-name">Главное расхождение</td>
+          <td>Фундаменты, чердак, галерея</td>
+          <td>Балкон 22-23/Г-В</td>
+          <td>Текстуальное противоречие по теплозащите</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SHARE BANNER ═══════════════ -->
+  <div class="share-banner">
+    <div class="share-title">Готово для публикации на GitHub Pages</div>
+    <div class="share-body">
+      Все ссылки внутри хаба <strong>относительные</strong> — достаточно загрузить эту папку с 7 HTML-файлами в репозиторий <code>github.com/vsledzhinov-prog/svpd-prototype</code> и включить GitHub Pages в настройках. После этого можно делиться единой ссылкой типа <code>https://vsledzhinov-prog.github.io/svpd-prototype/</code> со стейкхолдерами ФКР, ГАУ или УСК ЦАО — навигация между объектами и инструментами будет работать прямо в браузере, без установки.
+    </div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div>СВПД · прототип кросс-валидации томов ПД · ГОСТ 31937-2024</div>
+    <div>© 2026 КапРем · версия прототипа: hub-v1</div>
+  </footer>
+
+</div>
+</body>
+</html>

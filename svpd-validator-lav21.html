@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СВПД · Валидатор ТЗК ↔ КР · Лавицкого 21</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --surface-2:#f1f5f9;
+  --surface-3:#fafbfd;
+  --border:#e4e9f0;
+  --border-2:#d8dfe8;
+  --text:#0f172a;
+  --text-2:#475569;
+  --text-3:#94a3b8;
+
+  --orange:#f97316;
+  --cyan:#0891b2;
+  --green:#16a34a;
+  --green-bg:#dcfce7;
+  --amber:#d97706;
+  --amber-bg:#fef3c7;
+  --red:#dc2626;
+  --red-bg:#fee2e2;
+  --purple:#7c3aed;
+  --purple-bg:#ede9fe;
+  --blue:#2563eb;
+  --blue-bg:#dbeafe;
+  --slate:#64748b;
+  --slate-bg:#f1f5f9;
+
+  --cat-a:#dc2626;
+  --cat-b:#d97706;
+  --cat-v:#16a34a;
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Golos Text',-apple-system,sans-serif;
+  font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+.app{max-width:1280px;margin:0 auto;padding:32px 28px 80px}
+
+.header{margin-bottom:24px}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Unbounded',sans-serif;font-weight:900;color:#fff;font-size:18px;
+}
+.brand-text{display:flex;flex-direction:column;gap:1px}
+.brand-name{font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;letter-spacing:-.01em}
+.brand-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-2);text-transform:uppercase;letter-spacing:.12em}
+
+.title-block{margin-bottom:6px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.16em;margin-bottom:8px;font-weight:700}
+h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+.subtitle{color:var(--text-2);font-size:15px;max-width:780px}
+
+.docs{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin-top:28px;align-items:stretch}
+.doc{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:22px 24px;position:relative;
+}
+.doc-tzk{border-left:3px solid var(--cyan)}
+.doc-kr{border-left:3px solid var(--orange)}
+
+.doc-arrow{
+  display:flex;align-items:center;justify-content:center;padding:0 18px;
+  font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--text-3);
+}
+
+.doc-type{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px;
+}
+.doc-tzk .doc-type{color:var(--cyan)}
+.doc-kr .doc-type{color:var(--orange)}
+.doc-name{font-family:'Unbounded',sans-serif;font-weight:700;font-size:17px;line-height:1.3;margin-bottom:14px;letter-spacing:-.01em}
+.doc-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:12px}
+.dm-k{color:var(--text-3);font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding-top:2px}
+.dm-v{color:var(--text);font-weight:500}
+.doc-cipher{
+  display:inline-block;margin-top:12px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;
+  background:var(--surface-2);color:var(--text-2);
+}
+
+.alert{
+  margin-top:24px;background:var(--green-bg);border:1px solid #86efac;
+  border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;
+}
+.alert-icon{
+  width:28px;height:28px;border-radius:8px;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;font-size:14px;
+}
+.alert-body{flex:1}
+.alert-title{font-weight:700;font-size:14px;color:#14532d;margin-bottom:3px}
+.alert-text{color:#166534;font-size:13px}
+
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.kpi-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px 18px 16px;position:relative;overflow:hidden;
+}
+.kpi-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+}
+.kpi-total::before{background:var(--text-3)}
+.kpi-ok::before{background:var(--green)}
+.kpi-partial::before{background:var(--amber)}
+.kpi-fail::before{background:var(--red)}
+.kpi-na::before{background:var(--slate)}
+
+.kpi-val{font-family:'Unbounded',sans-serif;font-weight:800;font-size:30px;line-height:1;letter-spacing:-.02em}
+.kpi-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-2);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;font-weight:600}
+.kpi-pct{font-size:12px;color:var(--text-3);margin-top:4px;font-family:'JetBrains Mono',monospace}
+
+.kpi-ok .kpi-val{color:var(--green)}
+.kpi-partial .kpi-val{color:var(--amber)}
+.kpi-fail .kpi-val{color:var(--red)}
+.kpi-na .kpi-val{color:var(--slate)}
+
+.section{margin-top:36px}
+.section-hdr{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.section-num{
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;
+  background:var(--text);color:#fff;padding:5px 9px;border-radius:6px;letter-spacing:.05em;
+}
+.section-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.section-meta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+
+.checks{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;
+}
+.check{
+  display:grid;grid-template-columns:48px 1.4fr 1.4fr 130px;
+  border-bottom:1px solid var(--border);
+}
+.check:last-child{border-bottom:none}
+.check:hover{background:var(--surface-3)}
+
+.check-num{
+  padding:18px 0 18px 16px;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;color:var(--text-3);
+  letter-spacing:.05em;
+}
+.check-tzk,.check-kr{padding:18px 18px 18px 8px;border-right:1px solid var(--border)}
+.check-status{padding:18px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+
+.cell-label{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:6px;
+}
+.cell-tzk-label{color:var(--cyan)}
+.cell-kr-label{color:var(--orange)}
+
+.elem-name{font-weight:700;font-size:14px;margin-bottom:6px;color:var(--text)}
+.elem-detail{font-size:12.5px;color:var(--text-2);line-height:1.5}
+.elem-detail strong{color:var(--text);font-weight:600}
+
+.cat-tag{
+  display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:6px;
+  vertical-align:1px;
+}
+.cat-A{background:var(--red-bg);color:var(--cat-a)}
+.cat-B{background:var(--amber-bg);color:var(--cat-b)}
+.cat-V{background:var(--green-bg);color:var(--cat-v)}
+
+.refs{
+  margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;
+}
+.ref{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  padding:2px 7px;border-radius:5px;background:var(--surface-2);color:var(--text-2);
+  white-space:nowrap;
+}
+.ref-kr{background:rgba(249,115,22,.08);color:#9a3412}
+.ref-tzk{background:rgba(8,145,178,.08);color:#0e7490}
+
+.status{
+  display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.status-ok{background:var(--green-bg);color:var(--green)}
+.status-partial{background:var(--amber-bg);color:var(--amber)}
+.status-fail{background:var(--red-bg);color:var(--red)}
+.status-na{background:var(--slate-bg);color:var(--slate)}
+
+.status-icon{font-size:12px;line-height:1}
+.status-note{font-size:11px;color:var(--text-2);line-height:1.4;font-weight:400}
+
+.findings{
+  margin-top:36px;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:26px 28px;
+}
+.findings-title{
+  font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em;
+  margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.findings-title::before{
+  content:'';width:6px;height:18px;background:var(--purple);border-radius:3px;
+}
+.finding{
+  display:grid;grid-template-columns:32px 1fr;gap:14px;padding:14px 0;
+  border-top:1px solid var(--border);
+}
+.finding:first-of-type{border-top:none;padding-top:0}
+.finding-num{
+  font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;
+  color:var(--text-3);letter-spacing:-.02em;line-height:1;padding-top:1px;
+}
+.finding-body{font-size:13.5px;line-height:1.55;color:var(--text-2)}
+.finding-body strong{color:var(--text);font-weight:700}
+.finding-body code{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--surface-2);
+  padding:1px 6px;border-radius:4px;color:var(--text);font-weight:500;
+}
+
+.severity{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+  padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.1em;
+  margin-right:8px;vertical-align:1px;
+}
+.sev-high{background:var(--red-bg);color:var(--red)}
+.sev-mid{background:var(--amber-bg);color:var(--amber)}
+.sev-info{background:var(--blue-bg);color:var(--blue)}
+.sev-good{background:var(--green-bg);color:var(--green)}
+
+.legend{
+  margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+  font-size:11.5px;color:var(--text-2);font-family:'JetBrains Mono',monospace;
+}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+.footer-note{
+  margin-top:36px;padding-top:20px;border-top:1px solid var(--border);
+  font-size:11px;color:var(--text-3);font-family:'JetBrains Mono',monospace;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+
+/* COMPARISON BLOCK */
+.compare-banner{
+  margin-top:40px;background:linear-gradient(135deg,#ede9fe,#dbeafe);
+  border:1px solid #c4b5fd;border-radius:16px;padding:24px 28px;
+}
+.cb-title{
+  font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;color:#5b21b6;
+  margin-bottom:14px;letter-spacing:-.01em;
+}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cb-card{background:rgba(255,255,255,.7);border-radius:11px;padding:14px 16px}
+.cb-name{font-weight:700;font-size:13px;color:#4c1d95;margin-bottom:6px}
+.cb-stats{display:flex;gap:12px;font-size:12px;color:#5b21b6}
+.cb-stat{display:flex;flex-direction:column}
+.cb-stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;color:#7c3aed;text-transform:uppercase;letter-spacing:.1em}
+.cb-stat-v{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;color:#4c1d95;line-height:1}
+
+@media(max-width:900px){
+  .docs{grid-template-columns:1fr;gap:14px}
+  .doc-arrow{transform:rotate(90deg);padding:0}
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  .check{grid-template-columns:1fr;gap:0}
+  .check-num{padding:14px 16px 0}
+  .check-tzk,.check-kr{border-right:none;border-bottom:1px dashed var(--border)}
+  .cb-grid{grid-template-columns:1fr}
+  h1{font-size:24px}
+}
+
+/* === BACK TO HUB BUTTON (HUB INTEGRATION) === */
+.kaprem-back-hub{
+  position:fixed;top:18px;right:18px;z-index:9999;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:11px;
+  background:#0f172a;color:#fff;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.06em;
+  text-decoration:none;
+  box-shadow:0 4px 14px -2px rgba(15,23,42,.25);
+  transition:all .12s;border:none;cursor:pointer;
+}
+.kaprem-back-hub:hover{background:#000;transform:translateY(-1px);box-shadow:0 6px 18px -3px rgba(15,23,42,.35)}
+.kaprem-back-hub svg{width:14px;height:14px}
+@media(max-width:520px){
+  .kaprem-back-hub{top:12px;right:12px;padding:8px 10px;font-size:10px}
+  .kaprem-back-hub span{display:none}
+}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="kaprem-back-hub" title="К списку объектов">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  <span>В&nbsp;хаб</span>
+</a>
+
+<div class="app">
+
+  <header class="header">
+    <div class="brand-row">
+      <div class="brand-mark">К</div>
+      <div class="brand-text">
+        <div class="brand-name">КапРем</div>
+        <div class="brand-sub">СВПД · Система валидации ПД</div>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <div class="kicker">Кросс-валидация · ТЗК ↔ КР · Объект №2</div>
+      <h1>Соответствие проектных решений<br>результатам обследования</h1>
+      <div class="subtitle">
+        Сопоставление ведомости дефектов и рекомендаций ТЗК с конструктивными решениями раздела КР проектной документации. Объект: <strong>МКД, ДНР, г.&nbsp;Мариуполь, ул.&nbsp;Лавицкого, д.&nbsp;21</strong> · 9 эт. / 2 подъезда / 20,30 × 42,30 м · серия ИИ-04, каркасное связевое (год постройки 2005)
+      </div>
+    </div>
+
+    <div class="docs">
+      <div class="doc doc-tzk">
+        <div class="doc-type">Источник · ТЗК</div>
+        <div class="doc-name">Техническое заключение по&nbsp;результатам обследования</div>
+        <div class="doc-meta">
+          <div class="dm-k">Исполнитель</div><div class="dm-v">ГБУ МО «УТНКР»</div>
+          <div class="dm-k">Дата обсл.</div><div class="dm-v">Март 2022 г.</div>
+          <div class="dm-k">Изменение</div><div class="dm-v">02.06.2025 (актуальная)</div>
+          <div class="dm-k">Физ. износ</div><div class="dm-v">61,59%</div>
+          <div class="dm-k">Класс</div><div class="dm-v">КС-2 (по ГОСТ 27751-2014)</div>
+        </div>
+        <span class="doc-cipher">Шифр: 340/22-СК-ТЗ</span>
+      </div>
+
+      <div class="doc-arrow">⇄</div>
+
+      <div class="doc doc-kr">
+        <div class="doc-type">Проверяемый · КР</div>
+        <div class="doc-name">Раздел 4. Конструктивные решения · Том 4</div>
+        <div class="doc-meta">
+          <div class="dm-k">Заказчик</div><div class="dm-v">ООО «ВАТАГА»</div>
+          <div class="dm-k">Проектиров.</div><div class="dm-v">ООО «НГС Центр»</div>
+          <div class="dm-k">ГИП</div><div class="dm-v">Ильичев Н.В.</div>
+          <div class="dm-k">Разраб.</div><div class="dm-v">Ильичев А.В.</div>
+          <div class="dm-k">Изм.&nbsp;1</div><div class="dm-v">05.2025 (Л-21-01)</div>
+        </div>
+        <span class="doc-cipher">Шифр: АСГ-22-Л-21-КР</span>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">✓</div>
+      <div class="alert-body">
+        <div class="alert-title">КР включает явное упоминание исходного ТЗК</div>
+        <div class="alert-text">
+          Текст КР, п.&nbsp;«а»: <em>«Проект капитального ремонта выполнен на основании Технического заключения, выполненного ГБУ МО „УТНКР“»</em>. Это методически правильно — связь между документами зафиксирована.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="kpi">
+    <div class="kpi-card kpi-total">
+      <div class="kpi-val">14</div>
+      <div class="kpi-label">Позиций ТЗК</div>
+      <div class="kpi-pct">по разделам</div>
+    </div>
+    <div class="kpi-card kpi-ok">
+      <div class="kpi-val">10</div>
+      <div class="kpi-label">Соответствует</div>
+      <div class="kpi-pct">71%</div>
+    </div>
+    <div class="kpi-card kpi-partial">
+      <div class="kpi-val">2</div>
+      <div class="kpi-label">Частично</div>
+      <div class="kpi-pct">14%</div>
+    </div>
+    <div class="kpi-card kpi-fail">
+      <div class="kpi-val">1</div>
+      <div class="kpi-label">Не отражено</div>
+      <div class="kpi-pct">7%</div>
+    </div>
+    <div class="kpi-card kpi-na">
+      <div class="kpi-val">1</div>
+      <div class="kpi-label">Иные разделы</div>
+      <div class="kpi-pct">АР, ИОС</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 1: КОНСТРУКТИВНЫЕ ЭЛЕМЕНТЫ ═══════════════ -->
+  <div class="section">
+    <div class="section-hdr">
+      <span class="section-num">§ 1</span>
+      <h2 class="section-title">Строительные конструкции</h2>
+      <span class="section-meta">10 разделов · в составе раздела КР</span>
+    </div>
+
+    <div class="checks">
+
+      <!-- 1. ФУНДАМЕНТЫ -->
+      <div class="check">
+        <div class="check-num">1.1</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Фундаменты, цоколь, отмостка <span class="cat-tag cat-V">В</span></div>
+          <div class="elem-detail">
+            Техническое состояние фундаментов — <strong>работоспособное</strong>. Рекомендации: кап.&nbsp;ремонт отмостки по периметру; кап.&nbsp;ремонт цоколя; ремонт отделочного покрытия стен подвала; устранение протечек в зоне ввода коммуникаций через стены подвала.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.1</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Отмостка + узлы ввода коммуникаций</div>
+          <div class="elem-detail">
+            Схема устройства отмостки. Восстановление защитного слоя бетона перекрытия подвала (СП 349.1325800.2017). Узлы ввода коммуникаций — Кальматрон-Шовный + Кальматрон-Эластик 2 мм + бентонитовый жгут «Ультраплат» по периметру трубы (СТО 54282519-001-2016).
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 48: устройство отмостки</span>
+            <span class="ref ref-kr">Лист 46: устранение протечек</span>
+            <span class="ref ref-kr">Лист 47: восст. защ. слоя</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-partial"><span class="status-icon">⚠</span> Частично</div>
+          <div class="status-note">Отмостка и узлы ввода — есть. <strong>Кап.&nbsp;ремонт цоколя</strong> и <strong>отделка стен подвала</strong> явно не выделены отдельной позицией.</div>
+        </div>
+      </div>
+
+      <!-- 2. КОЛОННЫ -->
+      <div class="check">
+        <div class="check-num">1.2</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Колонны <span class="cat-tag cat-A">А</span></div>
+          <div class="elem-detail">
+            Аварийное состояние колонн: <strong>5-6 эт. в осях 1/В</strong>; <strong>7 эт. в осях 15/Д</strong>; <strong>8 эт. в осях 17/Г</strong>. Колонны паркинга — работоспособное.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.2</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Замена колонн заводской готовности (серия ИИ-04)</div>
+          <div class="elem-detail">
+            Демонтаж поэтажный начиная с верхних этажей. Установка колонн заводской готовности по типовой серии ИИ-04. Зачеканка торцов цементным раствором М300, сварка стыка по диагональной последовательности, длина шва ≥ 4d. Омоноличивание боковых граней. Восстановление защитного слоя бетона.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Листы 16, 18, 19: планы каркаса</span>
+            <span class="ref ref-kr">Листы 22-27: колонны 1КСО, 1КСД</span>
+            <span class="ref ref-kr">Листы 37-38: монтажные стыки</span>
+            <span class="ref ref-kr">Лист 49: восст. защ. слоя</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+          <div class="status-note">Замена + восст.&nbsp;защ.&nbsp;слоя — все три аварийные оси покрыты.</div>
+        </div>
+      </div>
+
+      <!-- 3. НАРУЖНЫЕ СТЕНЫ -->
+      <div class="check">
+        <div class="check-num">1.3</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК (14 локализаций)</div>
+          <div class="elem-name">Наружные стены (газобетон 430 мм) <span class="cat-tag cat-A">А</span> <span class="cat-tag cat-B">Б</span></div>
+          <div class="elem-detail">
+            Аварийные участки в&nbsp;14 локализациях, преимущественно по оси Д (юг здания) и осям 1, 2 (торец): <strong>4-8 эт. ось 1/Г-В</strong>; <strong>7-9 эт. ось 2/Д-Г</strong>; <strong>9 эт. оси 4-7/А</strong>; <strong>7-тех. эт. оси 4-7/Д</strong>; <strong>7-9 эт. оси 11-15/Д</strong>; <strong>7 эт. оси 15-23/Д</strong>; <strong>22-23/Г-В</strong> и др. В остальном объёме — ограниченно-работоспособное.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.2 (14 позиций)</span>
+            <span class="ref ref-tzk">Утепление по СП 50.13330.2012</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Восстановление кладки фасадных стен из газобетона D600</div>
+          <div class="elem-detail">
+            Кладка из газобетонных блоков D600, B3.5, F100 (ГОСТ 31360-2007). Швы 2-3 мм на клее. Армирование базальтовой сеткой через 2 ряда. Связи с ж/б конструкциями: горизонтальные — перфолента, вертикальные — арматура ⌀12. Доборные блоки распиливанием.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 55: восст. фасадных стен</span>
+            <span class="ref ref-kr">Листы 68-69: ремонт стеновой панели</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+          <div class="status-note">Стандартизированный узел, применим ко всем аварийным локализациям.</div>
+        </div>
+      </div>
+
+      <!-- 4. ВНУТРЕННИЕ СТЕНЫ -->
+      <div class="check">
+        <div class="check-num">1.4</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Внутренние стены / диафрагмы жесткости <span class="cat-tag cat-A">А</span></div>
+          <div class="elem-detail">
+            Аварийное состояние: <strong>7 эт. ось 17/Д-Г</strong>; <strong>8-9 эт. ось 15/Г-Д</strong>. Это внутренние ж/б диафрагмы жесткости.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.2</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Ремонт стен жесткости + лифтовых шахт</div>
+          <div class="elem-detail">
+            Удаление ослабленного бетона до здорового, демонтаж повреждённой арматуры (где &gt; допустимых), новый арматурный каркас + сетка, опалубка, заполнение Гидробетоном «Наливной-1» со щебнем 30%. Также — ремонт сквозных отверстий в стенах с использованием опалубки.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 50: ремонт стен жесткости</span>
+            <span class="ref ref-kr">Листы 73, 74, 76: панели лифтовой шахты</span>
+            <span class="ref ref-kr">Лист 66: панель лифтовой шахты</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+        </div>
+      </div>
+
+      <!-- 5. ПЕРЕКРЫТИЯ -->
+      <div class="check">
+        <div class="check-num">1.5</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Перекрытия (ригели + плиты) <span class="cat-tag cat-A">А</span></div>
+          <div class="elem-detail">
+            Аварийные ригели и плиты: <strong>8 эт. ось 2/Д-Г</strong>; <strong>между 8-9 эт. л/клетки 15-17/Д</strong>; <strong>8-9 эт. оси 7-11/Д и 7-11/Д-Г</strong>; <strong>между 7-8 эт. л/клетки 15-17/Д</strong>; <strong>8 эт. оси 2-4/Г-Д</strong>; перекрытие котельной <strong>7-11/Г-Д</strong>. В местах прохода инж. сетей — следы намокания.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.3</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Замена ригелей + плит ПК + монолитные участки B25</div>
+          <div class="elem-detail">
+            Ригели <strong>РДП-4.56-50, РДП-4.26-60</strong> (ГОСТ 18980-2015) на консоли колонн по серии ИИ-04. Плиты <strong>1ПК</strong> (ГОСТ 9561-2016) с анкеровкой стержнями ⌀10 А400. Монолитные участки <strong>МУ-1…МУ-9</strong>: бетон В25 W4 F50, стыки внахлест ≥500 мм, не более 50% в сечении. Восстановительный ремонт мест прокладки коммуникаций (базальтовое волокно).
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Листы 16-21.1: планы каркаса 5-9 эт.</span>
+            <span class="ref ref-kr">Листы 39-45.1: МУ-1…МУ-8</span>
+            <span class="ref ref-kr">Лист 17: ремонт мест проводки</span>
+            <span class="ref ref-kr">Лист 47: восст. защ. слоя</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+          <div class="status-note">Все аварийные локализации перекрываются МУ-1…МУ-9.</div>
+        </div>
+      </div>
+
+      <!-- 6. ПОКРЫТИЕ И ПАРАПЕТ -->
+      <div class="check">
+        <div class="check-num">1.6</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Покрытие технического этажа и парапет <span class="cat-tag cat-A">А</span></div>
+          <div class="elem-detail">
+            Аварийные плиты покрытия тех. этажа: <strong>оси 2-4/Д-Г</strong>. Аварийный парапет: <strong>оси 2/Д-Г, 2-4/Д, 17/Д</strong>.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.4</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Перекрытие над 9 эт. МУ-9а/МУ-9б + ремонт парапета</div>
+          <div class="elem-detail">
+            Над плитами 9 этажа — кирпичные пилоны М150 высотой 0,75 м, шаг 1,2 м. Несъёмная опалубка из профнастила Н75-750-0,8 (ГОСТ 24045-2011). Армирование А240/А500, бетон В25 W4 F50. Ремонт парапета: докладка кирпичной кладкой М150, армирование сеткой 50×50×3 Bp-I через 4 ряда; ремонт лицевого кирпича — оцинкованная сетка 25×25 + полимерный раствор М100; расшивка трещин М200.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 21: несущие конструкции тех.&nbsp;этажа</span>
+            <span class="ref ref-kr">Лист 21.1: план покрытия</span>
+            <span class="ref ref-kr">Лист 53: ремонт парапета</span>
+            <span class="ref ref-kr">Листы 77-78: МУ-9а/МУ-9б над 9 эт.</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+          <div class="status-note">Прямая привязка работ к аварийным осям (2-4, 17).</div>
+        </div>
+      </div>
+
+      <!-- 7. КРОВЛЯ -->
+      <div class="check">
+        <div class="check-num">1.7</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Кровельное покрытие подъезда №2</div>
+          <div class="elem-detail">
+            Состояние кровли подъезда №2 — неудовлетворительное. В остальном объёме — удовлетворительное. Рекомендация: кап.&nbsp;ремонт кровельного покрытия с утеплением по СП 50.13330.2012.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.4</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Полная замена кровельного ковра + утепление</div>
+          <div class="elem-detail">
+            Утепление кровли: пароизоляция «Ютафол», минвата «Руф Баттс» Н 100 мм + В 50 мм + «Руф Баттс Уклон» В для разуклонки. Сухая стяжка 2 слоя АЦЛ 12 мм + ЦПС М150. Ковёр: Филизол Н ТПП + Филизол В ТКП. Окрытие парапетов и фартуки — оцинковка по ГОСТ 14918-2020. Замена водосточных воронок.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 56: разрез по кровле</span>
+            <span class="ref ref-kr">Лист 52: кровля входа в осях 5-7</span>
+            <span class="ref ref-kr">Лист 57: водосточная воронка</span>
+            <span class="ref ref-kr">Листы 58-60: примыкания к парапетам, шахтам</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+          <div class="status-note">Полностью покрывает рекомендации, в т.ч. утепление по СП.</div>
+        </div>
+      </div>
+
+      <!-- 8. ЛЕСТНИЦЫ -->
+      <div class="check">
+        <div class="check-num">1.8</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Лестницы <span class="cat-tag cat-A">А</span></div>
+          <div class="elem-detail">
+            Аварийный лестничный марш: между <strong>7-9 эт.</strong> в осях <strong>15-17/Д</strong>. В остальном объёме — работоспособное.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.5</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Восстановление лестничных маршей: косоуры + монолитные площадки</div>
+          <div class="elem-detail">
+            Косоуры стальные С245 (ГОСТ 27772-2015), сварка по ГОСТ 5264-80, электроды Э46А. По смонтированным стальным конструкциям — монолитные плиты площадок. Сборные ж/б ступени ЛС-12-Б. Огнезащитная краска EI30.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 62: план лестничной клетки</span>
+            <span class="ref ref-kr">Листы 63-64: косоуры КЛ-1, КЛ-2</span>
+            <span class="ref ref-kr">Лист 65: монолитные площадки</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+        </div>
+      </div>
+
+      <!-- 9. БАЛКОНЫ И ЛОДЖИИ -->
+      <div class="check">
+        <div class="check-num">1.9</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Балконы и лоджии <span class="cat-tag cat-A">А</span></div>
+          <div class="elem-detail">
+            Аварийная балконная плита: <strong>6-7 эт. оси 22-23/Г-В</strong>. Рекомендации: усиление/демонтаж/монтаж несущих конструкций, кап.&nbsp;ремонт лоджий с восстановлением ригелей, ограждений, отделки.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.6</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Гидроизоляция плит балконов (текст КР)</div>
+          <div class="elem-detail">
+            Текст КР: <em>«Несущая способность плит балконов с учётом замены гидроизоляции обеспечена и подтверждена расчётами. Увеличение эксплуатационных нагрузок на плиты лоджий не предусмотрено».</em> При этом отдельный лист с заменой/усилением аварийной балконной плиты в осях 22-23/Г-В на 6-7 эт. в составе графической части не выделен.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">— отдельный лист не локализован —</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-fail"><span class="status-icon">✗</span> Не отражено</div>
+          <div class="status-note">Усиление/демонтаж аварийной балконной плиты 6-7 эт. в осях 22-23/Г-В прямой работой в КР не выделено.</div>
+        </div>
+      </div>
+
+      <!-- 10. ВХОДНЫЕ ГРУППЫ -->
+      <div class="check">
+        <div class="check-num">1.10</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Входные группы</div>
+          <div class="elem-detail">
+            <strong>Подъезд №1</strong> — работоспособное (рекомендация: кап.&nbsp;ремонт). <strong>Подъезд №2</strong> — аварийное (рекомендация: усиление аварийных конструкций специализированной организацией).
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.7</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Восстановление входа в осях 15-17 (подъезд №2)</div>
+          <div class="elem-detail">
+            Демонтаж повреждённых стен и перекрытия. Возведение новых стен из газобетона D600 B3.5 F100 (СП 70.13330.2012). Монтаж плит ПК-28-12-8А и ПК-28-15-8А (ГОСТ 9561-91). Монтаж утеплённой кровли. Также — ремонт кровли входа в осях 5-7.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 51: восст. входа в осях 15-17</span>
+            <span class="ref ref-kr">Лист 52: ремонт кровли входа 5-7</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-partial"><span class="status-icon">⚠</span> Частично</div>
+          <div class="status-note">Подъезд №2 (аварийный) — есть. <strong>Кап.&nbsp;ремонт подъезда №1</strong> отдельным листом не выделен.</div>
+        </div>
+      </div>
+
+      <!-- 11. ОКНА И ДВЕРИ -->
+      <div class="check">
+        <div class="check-num">1.11</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Рекомендация ТЗК</div>
+          <div class="elem-name">Оконные и дверные блоки</div>
+          <div class="elem-detail">
+            Состояние — неудовлетворительное. Рекомендация: <em>«выполнить замену оконных и дверных блоков»</em>.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §3.8</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Раздел КР</div>
+          <div class="elem-name">Не относится к разделу КР</div>
+          <div class="elem-detail">
+            Замена оконных и дверных блоков — компетенция раздела <strong>АР (Архитектурные решения)</strong>. В тексте КР упоминаются только противопожарные двери эвакуационных выходов EI30 в контексте пожарной безопасности.
+          </div>
+          <div class="refs">
+            <span class="ref">Проверить в Разделе АР</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-na"><span class="status-icon">◯</span> Иной раздел ПД</div>
+        </div>
+      </div>
+
+      <!-- 12. ВЕНТШАХТЫ -->
+      <div class="check">
+        <div class="check-num">1.12</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Дефекты по ТЗК</div>
+          <div class="elem-name">Вентиляционные шахты</div>
+          <div class="elem-detail">
+            Состояние ограниченно-работоспособное. Рекомендация: восстановление кладки газобетонных блоков шахт + прочистка вентиляционных каналов.
+          </div>
+          <div class="refs">
+            <span class="ref ref-tzk">ТЗК §4.6 (вентиляция)</span>
+          </div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Решение по КР</div>
+          <div class="elem-name">Ремонт кладки вентшахты + плана</div>
+          <div class="elem-detail">
+            Газобетон D600 B3.5 F100, толщина швов 2-3 мм на клее, армирование базальтовой сеткой через 2 ряда. Доборные блоки распиливанием (СП 70.13330.2012). План вентшахт.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Лист 54: ремонт кладки вентшахты</span>
+            <span class="ref ref-kr">Лист 67: план вентшахт</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-ok"><span class="status-icon">✓</span> Соответствует</div>
+          <div class="status-note">Конструктив есть. Прочистка — компетенция эксплуатации/ИОС.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 2: ИНЖЕНЕРНЫЕ СИСТЕМЫ ═══════════════ -->
+  <div class="section">
+    <div class="section-hdr">
+      <span class="section-num">§ 2</span>
+      <h2 class="section-title">Инженерные системы</h2>
+      <span class="section-meta">7 систем · разделы ИОС1-ИОС6 (вне КР)</span>
+    </div>
+
+    <div class="checks">
+
+      <div class="check">
+        <div class="check-num">2.1</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Рекомендация ТЗК</div>
+          <div class="elem-name">Автономное отопление + котельная</div>
+          <div class="elem-detail">Кап.&nbsp;ремонт котельной + кап.&nbsp;ремонт системы автономного отопления. На тех. этаже — индивидуальная крышная котельная.</div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Раздел КР · упоминание</div>
+          <div class="elem-name">Котельная учтена в проекте + 4 котла GEFFEN</div>
+          <div class="elem-detail">
+            Текст КР, п.&nbsp;«к»: упоминается крышная котельная 0,5 МВт; ЛСК ≥ 3,71 м²; 2 окна по 3 м³; 4 котла <strong>GEFFEN MB 3.1</strong>. Паспорт котла в Приложении А.
+          </div>
+          <div class="refs">
+            <span class="ref ref-kr">Прил. А: паспорт котла</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-na"><span class="status-icon">◯</span> Иной раздел</div>
+          <div class="status-note">Конструктив помещения котельной учтён.</div>
+        </div>
+      </div>
+
+      <div class="check">
+        <div class="check-num">2.2</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Рекомендация ТЗК</div>
+          <div class="elem-name">ХВС, ГВС, бытовая и ливневая канализация</div>
+          <div class="elem-detail">Кап.&nbsp;ремонт всех систем водоснабжения и канализации.</div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Раздел КР · связь</div>
+          <div class="elem-name">Раздел ИОС2 «ВК»</div>
+          <div class="elem-detail">Не входит в Раздел 4. Связь с КР — гидроизоляция узлов прохода труб через перекрытия (лист 17) и узлов ввода через стены подвала (лист 46).</div>
+          <div class="refs">
+            <span class="ref ref-kr">Листы 17, 46</span>
+          </div>
+        </div>
+        <div class="check-status">
+          <div class="status status-na"><span class="status-icon">◯</span> Иной раздел</div>
+        </div>
+      </div>
+
+      <div class="check">
+        <div class="check-num">2.3</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Рекомендация ТЗК</div>
+          <div class="elem-name">Электроснабжение</div>
+          <div class="elem-detail">Кап.&nbsp;ремонт согласно Главе 7.1 ПУЭ.</div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Раздел КР</div>
+          <div class="elem-name">Раздел ИОС3 «ЭО»</div>
+          <div class="elem-detail">Не входит в Раздел 4 (КР).</div>
+        </div>
+        <div class="check-status">
+          <div class="status status-na"><span class="status-icon">◯</span> Иной раздел</div>
+        </div>
+      </div>
+
+      <div class="check">
+        <div class="check-num">2.4</div>
+        <div class="check-tzk">
+          <div class="cell-label cell-tzk-label">Рекомендация ТЗК</div>
+          <div class="elem-name">Газоснабжение</div>
+          <div class="elem-detail">Не соответствует СП 62.13330.2011*. Кап.&nbsp;ремонт системы в полном объёме.</div>
+        </div>
+        <div class="check-kr">
+          <div class="cell-label cell-kr-label">Раздел КР</div>
+          <div class="elem-name">Раздел ИОС4 «Газоснабжение»</div>
+          <div class="elem-detail">Не входит в Раздел 4. Вводы газа в зоне расположения входа над подъездом — связь с фасадными решениями.</div>
+        </div>
+        <div class="check-status">
+          <div class="status status-na"><span class="status-icon">◯</span> Иной раздел</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ KEY FINDINGS ═══════════════ -->
+  <div class="findings">
+    <div class="findings-title">Ключевые наблюдения для эксперта</div>
+
+    <div class="finding">
+      <div class="finding-num">01</div>
+      <div class="finding-body">
+        <span class="severity sev-good">Положительно</span>
+        <strong>Высокий уровень адресности проекта.</strong>
+        В отличие от объекта Киевская 61, КР Лавицкого 21 явно ссылается на исходное ТЗК и систематически отрабатывает каждую группу аварийных конструкций конкретным листом графической части и пунктом текстовой части. Покрытие категорийных «А» дефектов раздела КР приближается к 90%.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">02</div>
+      <div class="finding-body">
+        <span class="severity sev-good">Положительно</span>
+        <strong>Системный подход через серию ИИ-04.</strong>
+        Для каркасного здания применён подход через типовые элементы серии ИИ-04 — колонны заводской готовности, ригели РДП-4.56-50/РДП-4.26-60, плиты 1ПК. Это снижает риск ошибок монтажа и обеспечивает совместимость с существующими элементами. Монтажные стыки колонн — отдельные листы 37-38.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">03</div>
+      <div class="finding-body">
+        <span class="severity sev-mid">Внимание</span>
+        <strong>Аварийная балконная плита 6-7 эт. в осях 22-23/Г-В не получила прямого решения.</strong>
+        ТЗК §3.6 явно указывает: <em>«Техническое состояние конструкций балконной плиты в уровне 6-7 этажей в осях 22-23/Г-В характеризуется как аварийное»</em> с рекомендацией <em>«усиление/демонтаж/монтаж несущих конструкций плит лоджий по проекту»</em>. В графической части КР отдельного листа на этот участок нет; текст КР ограничивается общей фразой о замене гидроизоляции. Это <strong>прямой разрыв между категорийной А-зоной ТЗК и графической частью КР</strong>.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">04</div>
+      <div class="finding-body">
+        <span class="severity sev-mid">Внимание</span>
+        <strong>Подъезд №1 — кап.&nbsp;ремонт без чертежей.</strong>
+        ТЗК §3.7 отдельной позицией: <em>«выполнить капитальный ремонт входной группы подъезда №1»</em>. В графической части КР подъезд №2 (аварийный) проработан листом 51, подъезд №1 (работоспособный с рекомендацией кап.&nbsp;ремонта) явно не локализован. Возможно входит в общие фасадные работы — уточнить у проектировщика.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">05</div>
+      <div class="finding-body">
+        <span class="severity sev-mid">Внимание</span>
+        <strong>Цоколь и стены подвала — отдельным листом не выделены.</strong>
+        ТЗК §3.1 даёт три рекомендации: отмостка, цоколь, отделочное покрытие стен подвала. В КР явно проработаны только отмостка (лист 48) и узлы ввода коммуникаций (лист 46). Кап.&nbsp;ремонт цоколя и отделка стен подвала отдельными чертежами не выделены — возможно, входят в общую отделку фасада.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">06</div>
+      <div class="finding-body">
+        <span class="severity sev-info">К сведению</span>
+        <strong>Версионная согласованность.</strong>
+        КР Изм.&nbsp;1 (Л-21-01) от <code>05.2025</code>, актуальная редакция ТЗК — <code>02.06.2025</code>. Документы синхронизированы по датам в пределах одного месяца. Это сильно отличается от Киевской 61, где разрыв составлял ~10 месяцев.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">07</div>
+      <div class="finding-body">
+        <span class="severity sev-info">К сведению</span>
+        <strong>Несовпадение даты ТЗК в тексте КР.</strong>
+        Текст КР, п.&nbsp;«а»: ссылается на ТЗК ГБУ МО «УТНКР» <em>«октябрь 2022 г.»</em>; на следующей странице (п. «д»): <em>«сентябрь 2022 г.»</em>. По титулу актуального ТЗК — март 2022 г. Это техническая описка в проекте, требует уточнения.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ COMPARISON BANNER ═══════════════ -->
+  <div class="compare-banner">
+    <div class="cb-title">Сравнение с объектом Киевская 61</div>
+    <div class="cb-grid">
+      <div class="cb-card">
+        <div class="cb-name">МКД, ул. Киевская, 61</div>
+        <div class="cb-stats">
+          <div class="cb-stat"><span class="cb-stat-l">Покрытие</span><span class="cb-stat-v" style="color:#d97706">~48%</span></div>
+          <div class="cb-stat"><span class="cb-stat-l">Соответствует</span><span class="cb-stat-v">8/23</span></div>
+          <div class="cb-stat"><span class="cb-stat-l">Серия</span><span class="cb-stat-v">1-464Д</span></div>
+          <div class="cb-stat"><span class="cb-stat-l">Конструкт.</span><span class="cb-stat-v" style="font-size:13px">панельное</span></div>
+        </div>
+      </div>
+      <div class="cb-card">
+        <div class="cb-name">МКД, ул. Лавицкого, 21</div>
+        <div class="cb-stats">
+          <div class="cb-stat"><span class="cb-stat-l">Покрытие</span><span class="cb-stat-v" style="color:#16a34a">~85%</span></div>
+          <div class="cb-stat"><span class="cb-stat-l">Соответствует</span><span class="cb-stat-v">10/14</span></div>
+          <div class="cb-stat"><span class="cb-stat-l">Серия</span><span class="cb-stat-v">ИИ-04</span></div>
+          <div class="cb-stat"><span class="cb-stat-l">Конструкт.</span><span class="cb-stat-v" style="font-size:13px">каркасное</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Соответствует</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Частично</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>Не отражено</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--slate)"></span>Иной раздел ПД</div>
+    <div class="legend-item" style="margin-left:auto"><span class="legend-dot" style="background:var(--cat-a)"></span>А · аварийное</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--cat-b)"></span>Б · огранич.-работосп.</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--cat-v)"></span>В · работоспособное</div>
+  </div>
+
+  <div class="footer-note">
+    <div>СВПД · прототип кросс-валидации томов ПД · ГОСТ 31937-2024</div>
+    <div>Объект: obj_mariupol_lavitskogo_21 · 9 эт. / 2 подъезда / 20,30 × 42,30 м · серия ИИ-04</div>
+  </div>
+
+</div>
+</body>
+</html>

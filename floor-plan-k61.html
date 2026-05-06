@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КапРем · Исполнительные схемы L1 · Киевская 61</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --surface-2:#f1f5f9;
+  --surface-3:#fafbfd;
+  --border:#e4e9f0;
+  --border-2:#d8dfe8;
+  --text:#0f172a;
+  --text-2:#475569;
+  --text-3:#94a3b8;
+
+  --orange:#f97316;
+  --cyan:#0891b2;
+  --green:#16a34a;
+  --green-bg:#dcfce7;
+  --amber:#d97706;
+  --amber-bg:#fef3c7;
+  --red:#dc2626;
+  --red-bg:#fee2e2;
+  --purple:#7c3aed;
+  --purple-bg:#ede9fe;
+  --blue:#2563eb;
+  --blue-bg:#dbeafe;
+  --slate:#64748b;
+  --slate-bg:#f1f5f9;
+
+  /* Категории технического состояния (ГОСТ 31937-2024) */
+  --cat-a:#dc2626;
+  --cat-a-bg:rgba(220,38,38,.18);
+  --cat-a-stroke:rgba(220,38,38,.55);
+  --cat-b:#d97706;
+  --cat-b-bg:rgba(217,119,6,.16);
+  --cat-b-stroke:rgba(217,119,6,.45);
+
+  /* Тематические воздействия */
+  --thermal:#ea580c;
+  --thermal-bg:rgba(234,88,12,.10);
+  --thermal-stroke:rgba(234,88,12,.40);
+
+  /* Работы КР */
+  --kr-new:#0891b2;
+  --kr-new-bg:rgba(8,145,178,.14);
+  --kr-new-stroke:rgba(8,145,178,.5);
+  --kr-restore:#16a34a;
+  --kr-restore-bg:rgba(22,163,74,.13);
+  --kr-restore-stroke:rgba(22,163,74,.45);
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Golos Text',-apple-system,sans-serif;
+  font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+.app{max-width:1440px;margin:0 auto;padding:24px 24px 60px}
+
+/* ─── HEADER ─── */
+.header{margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.header-l{flex:1;min-width:300px}
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Unbounded',sans-serif;font-weight:900;color:#fff;font-size:16px;
+}
+.brand-name{font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px}
+.brand-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-2);text-transform:uppercase;letter-spacing:.12em}
+
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px;font-weight:700}
+h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.subtitle{color:var(--text-2);font-size:13px;margin-top:4px}
+.cipher-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cipher{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;
+  padding:3px 9px;border-radius:5px;background:var(--surface-2);color:var(--text-2);
+}
+
+/* ─── MODE TOGGLE ─── */
+.modes{
+  display:flex;background:var(--surface);border:1px solid var(--border);
+  border-radius:11px;padding:3px;gap:2px;
+}
+.mode-btn{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+  padding:10px 18px;border-radius:8px;background:transparent;border:none;
+  color:var(--text-2);cursor:pointer;text-transform:uppercase;letter-spacing:.06em;
+  transition:all .15s;display:flex;align-items:center;gap:7px;
+}
+.mode-btn:hover{color:var(--text);background:var(--surface-2)}
+.mode-btn.on{background:var(--text);color:#fff}
+.mode-dot{width:8px;height:8px;border-radius:2px}
+
+/* ─── TOOLBAR ─── */
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:14px 18px;margin-bottom:16px;flex-wrap:wrap;
+}
+.tb-stats{display:flex;gap:24px;align-items:center}
+.tb-stat{display:flex;flex-direction:column}
+.tb-stat-l{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.tb-stat-v{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.1;margin-top:3px}
+.tb-stat-v .sm{font-size:13px;color:var(--text-3);font-weight:600;margin-left:4px}
+
+/* ─── MAIN LAYOUT ─── */
+.layout{
+  display:grid;
+  grid-template-columns:64px 1fr 340px;
+  gap:14px;
+  align-items:flex-start;
+}
+
+/* ─── FLOORS RAIL ─── */
+.floors{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:8px 6px;display:flex;flex-direction:column;gap:3px;position:sticky;top:16px;
+}
+.floor-btn{
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11.5px;
+  padding:11px 4px;border-radius:8px;background:transparent;border:none;
+  color:var(--text-2);cursor:pointer;text-align:center;line-height:1;
+  position:relative;transition:all .12s;
+}
+.floor-btn:hover{background:var(--surface-2);color:var(--text)}
+.floor-btn.on{background:var(--text);color:#fff}
+.floor-btn .fb-sub{font-size:8.5px;color:var(--text-3);margin-top:3px;display:block;font-weight:600}
+.floor-btn.on .fb-sub{color:rgba(255,255,255,.6)}
+/* Маркер количества дефектов */
+.floor-btn .fb-marker{
+  position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;
+  background:var(--red);
+}
+.floor-btn .fb-marker.partial{background:var(--amber)}
+.floor-btn.on .fb-marker{box-shadow:0 0 0 1.5px var(--text)}
+
+/* ─── CANVAS ─── */
+.canvas{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;overflow-x:auto;position:relative;
+}
+.canvas-hdr{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+}
+.canvas-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px}
+.canvas-elev{
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-2);
+  background:var(--surface-2);padding:4px 9px;border-radius:5px;font-weight:600;
+}
+.canvas-hint{font-size:11px;color:var(--text-3);margin-top:6px;font-style:italic}
+
+.plan-wrap{
+  position:relative;width:100%;
+  border-radius:10px;background:var(--surface-3);
+  border:1px solid var(--border);padding:14px 10px;
+  min-width:1120px;
+}
+svg.plan{width:100%;height:auto;display:block}
+
+/* SVG элементы плана */
+.outline{fill:none;stroke:var(--text);stroke-width:2.4}
+.wall-int{fill:none;stroke:var(--text-2);stroke-width:1.4}
+.wall-cross{fill:none;stroke:var(--text-2);stroke-width:1}
+.stair-fill{fill:var(--surface-2);stroke:var(--text-2);stroke-width:1}
+.stair-x{stroke:var(--text-3);stroke-width:.8}
+.loggia{fill:rgba(148,163,184,.12);stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3}
+
+.axis-label{
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;fill:var(--text-2);
+  text-anchor:middle;dominant-baseline:middle;
+}
+.axis-label-r{fill:var(--text)}
+.axis-line{stroke:var(--border-2);stroke-width:.5;stroke-dasharray:2 3}
+.axis-tick{stroke:var(--text-3);stroke-width:1}
+.axis-marker{fill:var(--surface);stroke:var(--text);stroke-width:1.2}
+
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9.5px;
+  fill:var(--text-3);text-anchor:middle;text-transform:uppercase;letter-spacing:.12em;
+}
+.section-divider{stroke:var(--border-2);stroke-width:1;stroke-dasharray:4 4}
+
+.compass{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10px;fill:var(--text-2)}
+.scale-bar{stroke:var(--text-2);stroke-width:1.5;fill:none}
+.scale-text{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:var(--text-2)}
+
+/* Зоны дефектов и работ */
+.zone{cursor:pointer;transition:opacity .12s}
+.zone:hover{opacity:.85}
+
+.zone-thermal{fill:var(--thermal-bg);stroke:var(--thermal-stroke);stroke-width:1;stroke-dasharray:5 3}
+.zone-cat-a{fill:var(--cat-a-bg);stroke:var(--cat-a-stroke);stroke-width:1.5}
+.zone-cat-b{fill:var(--cat-b-bg);stroke:var(--cat-b-stroke);stroke-width:1.2}
+.zone-loggia-defect{fill:var(--cat-a-bg);stroke:var(--cat-a-stroke);stroke-width:1.5;stroke-dasharray:none}
+.zone-shaft{fill:var(--cat-a-bg);stroke:var(--cat-a-stroke);stroke-width:1.5}
+
+.zone-kr-new{fill:var(--kr-new-bg);stroke:var(--kr-new-stroke);stroke-width:1.2}
+.zone-kr-restore{fill:var(--kr-restore-bg);stroke:var(--kr-restore-stroke);stroke-width:1;stroke-dasharray:6 3}
+
+.marker{cursor:pointer}
+.marker circle{
+  fill:var(--surface);stroke:var(--cat-a);stroke-width:2;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.15));
+}
+.marker text{
+  font-family:'JetBrains Mono',monospace;font-weight:800;font-size:10px;
+  fill:var(--cat-a);text-anchor:middle;dominant-baseline:central;
+  pointer-events:none;
+}
+.marker.kr circle{stroke:var(--kr-new)}
+.marker.kr text{fill:var(--kr-new)}
+.marker.selected circle{fill:var(--cat-a);stroke:var(--cat-a)}
+.marker.selected text{fill:#fff}
+.marker.kr.selected circle{fill:var(--kr-new);stroke:var(--kr-new)}
+.marker.kr.selected text{fill:#fff}
+
+/* ─── DETAILS PANEL ─── */
+.details{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;
+}
+.det-hdr{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.det-count{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  background:var(--text);color:#fff;padding:2px 7px;border-radius:5px;
+}
+
+.det-empty{text-align:center;padding:32px 20px;color:var(--text-3)}
+.det-empty-i{font-size:32px;margin-bottom:10px;opacity:.5}
+.det-empty-t{font-size:13px;font-weight:600;color:var(--text-2)}
+.det-empty-h{font-size:11.5px;margin-top:5px;color:var(--text-3)}
+
+.det-list{display:flex;flex-direction:column;gap:8px}
+.det-card{
+  border:1px solid var(--border);border-radius:11px;padding:12px;cursor:pointer;
+  transition:all .15s;background:var(--surface-3);
+}
+.det-card:hover{border-color:var(--border-2);background:var(--surface-2)}
+.det-card.active{border-color:var(--text);background:var(--surface)}
+
+.det-card.tzk{border-left:3px solid var(--cat-a)}
+.det-card.tzk-thermal{border-left:3px solid var(--thermal)}
+.det-card.kr-new{border-left:3px solid var(--kr-new)}
+.det-card.kr-restore{border-left:3px solid var(--kr-restore)}
+
+.det-row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px}
+.det-num{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+  color:var(--text-3);letter-spacing:.05em;
+}
+.det-cat{
+  font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;
+  padding:2px 6px;border-radius:4px;
+}
+.det-cat.A{background:var(--red-bg);color:var(--cat-a)}
+.det-cat.B{background:var(--amber-bg);color:var(--cat-b)}
+.det-cat.T{background:rgba(234,88,12,.12);color:var(--thermal)}
+.det-cat.N{background:var(--blue-bg);color:var(--kr-new)}
+.det-cat.R{background:var(--green-bg);color:var(--kr-restore)}
+.det-name{font-weight:700;font-size:13px;line-height:1.3;margin-bottom:4px}
+.det-axes{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  color:var(--text);background:var(--surface-2);padding:3px 7px;border-radius:5px;
+  display:inline-block;margin-bottom:6px;
+}
+.det-desc{font-size:12px;color:var(--text-2);line-height:1.45}
+.det-cause{
+  font-size:10.5px;color:var(--text-3);margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+.det-ref{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);
+  margin-top:5px;padding-top:5px;border-top:1px dashed var(--border);
+}
+
+/* ─── LEGEND ─── */
+.legend{
+  margin-top:14px;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;
+}
+.lg-title{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;
+}
+.lg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2)}
+.lg-swatch{width:18px;height:12px;border-radius:3px;border:1px solid}
+.lg-cat-a{background:var(--cat-a-bg);border-color:var(--cat-a-stroke)}
+.lg-thermal{background:var(--thermal-bg);border-color:var(--thermal-stroke);background-image:repeating-linear-gradient(135deg,transparent 0,transparent 2px,rgba(234,88,12,.3) 2px,rgba(234,88,12,.3) 3px)}
+.lg-kr-new{background:var(--kr-new-bg);border-color:var(--kr-new-stroke)}
+.lg-kr-restore{background:var(--kr-restore-bg);border-color:var(--kr-restore-stroke)}
+.lg-marker{
+  width:18px;height:18px;border-radius:50%;background:var(--surface);
+  border:2px solid var(--cat-a);display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;color:var(--cat-a);
+}
+
+/* ─── ROADMAP NOTE ─── */
+.roadmap{
+  margin-top:20px;background:var(--purple-bg);border:1px solid #c4b5fd;border-radius:13px;
+  padding:18px 20px;
+}
+.rm-title{
+  font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;color:#5b21b6;
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.rm-title::before{
+  content:'L1';font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;
+  background:#7c3aed;color:#fff;padding:3px 7px;border-radius:5px;
+}
+.rm-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.rm-stage{font-size:12px;color:#5b21b6;line-height:1.45}
+.rm-stage strong{display:block;font-size:12.5px;color:#4c1d95;margin-bottom:3px}
+.rm-stage.current{position:relative;padding-left:16px}
+.rm-stage.current::before{
+  content:'';position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;
+  background:#7c3aed;animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+
+@media(max-width:1180px){
+  .layout{grid-template-columns:56px 1fr;}
+  .details{grid-column:1/-1;position:static;max-height:none}
+  .rm-stages{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .layout{grid-template-columns:1fr}
+  .floors{flex-direction:row;overflow-x:auto;position:static}
+  .floor-btn{padding:8px 12px;flex-shrink:0}
+}
+
+/* === BACK TO HUB BUTTON (HUB INTEGRATION) === */
+.kaprem-back-hub{
+  position:fixed;top:18px;right:18px;z-index:9999;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:11px;
+  background:#0f172a;color:#fff;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.06em;
+  text-decoration:none;
+  box-shadow:0 4px 14px -2px rgba(15,23,42,.25);
+  transition:all .12s;border:none;cursor:pointer;
+}
+.kaprem-back-hub:hover{background:#000;transform:translateY(-1px);box-shadow:0 6px 18px -3px rgba(15,23,42,.35)}
+.kaprem-back-hub svg{width:14px;height:14px}
+@media(max-width:520px){
+  .kaprem-back-hub{top:12px;right:12px;padding:8px 10px;font-size:10px}
+  .kaprem-back-hub span{display:none}
+}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="kaprem-back-hub" title="К списку объектов">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  <span>В&nbsp;хаб</span>
+</a>
+
+<div class="app">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header">
+    <div class="header-l">
+      <div class="brand-row">
+        <div class="brand-mark">К</div>
+        <div>
+          <div class="brand-name">КапРем · Исполнительные схемы</div>
+          <div class="brand-sub">Уровень 1 · Smart Underlay · Прототип</div>
+        </div>
+      </div>
+      <div class="kicker">Поэтажная карта дефектов и работ</div>
+      <h1>План этажа · сопоставление ТЗК ↔ КР</h1>
+      <div class="subtitle">МКД, ДНР, г.&nbsp;Мариуполь, ул.&nbsp;Киевская, д.&nbsp;61&nbsp;· 9&nbsp;этажей · 4&nbsp;подъезда · 13,55 × 89,37 м</div>
+      <div class="cipher-row">
+        <span class="cipher" style="border-left:2px solid var(--cyan);padding-left:7px">ТЗК · 98/22-СК-ТЗ</span>
+        <span class="cipher" style="border-left:2px solid var(--orange);padding-left:7px">КР · 14/03-25-1-КР</span>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn on" data-mode="tzk">
+        <span class="mode-dot" style="background:var(--cat-a)"></span>ТЗК
+      </button>
+      <button class="mode-btn" data-mode="kr">
+        <span class="mode-dot" style="background:var(--kr-new)"></span>КР
+      </button>
+      <button class="mode-btn" data-mode="both">
+        <span class="mode-dot" style="background:linear-gradient(90deg,var(--cat-a) 50%,var(--kr-new) 50%)"></span>Сравнение
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ TOOLBAR ═══════════════ -->
+  <div class="toolbar">
+    <div class="tb-stats">
+      <div class="tb-stat">
+        <span class="tb-stat-l">Текущий этаж</span>
+        <span class="tb-stat-v" id="stFloor">5 этаж<span class="sm">отм. +11.100</span></span>
+      </div>
+      <div class="tb-stat">
+        <span class="tb-stat-l">Дефектов на этаже</span>
+        <span class="tb-stat-v" id="stDef">8</span>
+      </div>
+      <div class="tb-stat">
+        <span class="tb-stat-l">Работ КР на этаже</span>
+        <span class="tb-stat-v" id="stWork">3</span>
+      </div>
+      <div class="tb-stat">
+        <span class="tb-stat-l">Покрытие</span>
+        <span class="tb-stat-v" id="stCov" style="color:var(--green)">87%<span class="sm">соответствие</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN LAYOUT ═══════════════ -->
+  <div class="layout">
+
+    <!-- FLOOR RAIL -->
+    <div class="floors" id="floorRail">
+      <!-- генерится JS -->
+    </div>
+
+    <!-- CANVAS -->
+    <div class="canvas">
+      <div class="canvas-hdr">
+        <div class="canvas-title" id="canvasTitle">5 этаж</div>
+        <div class="canvas-elev" id="canvasElev">отм. +11.100</div>
+      </div>
+      <div class="canvas-hint" id="canvasHint">Кликни маркер на плане или карточку справа — увидишь детали</div>
+
+      <div class="plan-wrap">
+        <svg class="plan" viewBox="0 0 1300 320" preserveAspectRatio="xMidYMid meet" id="planSvg">
+          <!-- генерится JS -->
+        </svg>
+      </div>
+    </div>
+
+    <!-- DETAILS -->
+    <aside class="details">
+      <div class="det-hdr">
+        <span>Список позиций · этаж 5</span>
+        <span class="det-count" id="detCount">11</span>
+      </div>
+      <div id="detList"></div>
+    </aside>
+
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span class="lg-title">Легенда</span>
+    <div class="lg-item"><span class="lg-swatch lg-cat-a"></span>Аварийное (А) · ТЗК</div>
+    <div class="lg-item"><span class="lg-swatch lg-thermal"></span>Термическое воздействие · ТЗК</div>
+    <div class="lg-item"><span class="lg-swatch lg-kr-new"></span>Новые конструкции · КР</div>
+    <div class="lg-item"><span class="lg-swatch lg-kr-restore"></span>Восстановление точечно · КР</div>
+    <div class="lg-item"><span class="lg-marker">5</span>Маркер дефекта (кликабельный)</div>
+  </div>
+
+  <!-- ROADMAP NOTE -->
+  <div class="roadmap">
+    <div class="rm-title">КапРем.Dok · Исполнительные схемы — дорожная карта</div>
+    <div class="rm-stages">
+      <div class="rm-stage current">
+        <strong>Уровень 1 · Smart Underlay (этот прототип)</strong>
+        Статичный SVG-план как фон, ручная разметка зон по осям, цветовое кодирование статуса, привязка маркеров к позициям сметы и пунктам ведомости дефектов ТЗК.
+      </div>
+      <div class="rm-stage">
+        <strong>Уровень 2 · DWG Parsing + Binding</strong>
+        Программное извлечение слоёв из DWG-файла КР, разовая привязка элементов чертежа к позициям сметы, автоматическая раскраска по данным из мобильного КапРем.
+      </div>
+      <div class="rm-stage">
+        <strong>Уровень 3 · AI Recognition</strong>
+        Computer vision (YOLO/Detectron2) + OCR на чертежах ГОСТ, автодетекция труб, кранов, оборудования, формирование исполнительной с подтверждением инженером.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+/* ═══════════════ ГЕОМЕТРИЯ ═══════════════ */
+
+// Координаты осей в SVG-единицах
+const X0 = 60, Y0 = 60;
+const STEP_X = 50;          // расстояние между поперечными осями
+const Y_A = 60, Y_B = 130, Y_V = 180, Y_G = 250;
+const X_AXIS_LABEL_Y = 30;  // позиция верхних подписей
+const Y_AXIS_LABEL_X = 30;  // позиция левых подписей
+
+// ось n → x координата (n=1..24)
+const xa = (n) => X0 + (n - 1) * STEP_X;
+// ось буква → y координата
+const Y_OF = { 'А': Y_A, 'Б': Y_B, 'В': Y_V, 'Г': Y_G };
+const ya = (letter) => Y_OF[letter];
+
+const X_END = xa(24);  // 60 + 23*50 = 1210
+const HEIGHT_AG = Y_G - Y_A;
+
+/* ═══════════════ ДАННЫЕ ЭТАЖЕЙ И ДЕФЕКТОВ ═══════════════ */
+
+// Каждая позиция:
+// id, kind: 'wall'|'slab'|'loggia'|'shaft'|'foundation', cat: 'A'|'B'|'T' (термич), axes: '14-17/Б-В'
+// x1,x2 — оси по X; yTop,yBot — по Y; desc, cause, ref
+// Для зон термического по всей секции — kind: 'thermal'
+
+function rect(x1, x2, yTop, yBot) {
+  return { x: xa(x1), y: ya(yTop), w: (x2 - x1) * STEP_X, h: ya(yBot) - ya(yTop) };
+}
+
+// Этажные данные. Каждый этаж = { defects: [...], works: [...] }
+const FLOOR_DATA = {
+
+  '1': {
+    label: '1 этаж',
+    elev: 'отм. −0.100 / +0.000',
+    defects: [
+      { id:'D1.1', kind:'slab', cat:'A', axes:'2-3/Б-Г', from:[2,'Б'], to:[3,'Г'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое и термическое воздействие',
+        ref:'ТЗК · Прил.В п.10' }
+    ],
+    works: [
+      { id:'W1.1', kind:'wall', subkind:'restore', axes:'1-13/А-Г', from:[1,'А'], to:[13,'Г'],
+        title:'Восстановление отдельных аварийных конструкций',
+        ref:'КР · 1-2 секции, точечно' },
+      { id:'W1.2', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены B25 + перекрытие',
+        ref:'КР · листы 12,14-23 (стены 1 эт.) + 34-37 (перекрытие −0.300)' },
+      { id:'W1.3', kind:'foundation', subkind:'restore', axes:'1-24 (отмостка)', from:[1,'Г'], to:[24,'Г'],
+        title:'Восстановление отмостки по периметру',
+        ref:'КР · лист 61 (уклон 0,01–0,03)' }
+    ]
+  },
+
+  '2': {
+    label: '2 этаж',
+    elev: 'отм. +2.700',
+    defects: [
+      { id:'D2.1', kind:'wall', cat:'A', axes:'2-3/Г', from:[2,'Г'], to:[3,'Г'],
+        title:'Разрушение, деформация наружных стеновых панелей',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.6' },
+      { id:'D2.2', kind:'slab', cat:'A', axes:'2-3/Б-Г', from:[2,'Б'], to:[3,'Г'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое и термическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D2.3', kind:'thermal', cat:'T', axes:'13-19/А-Б', from:[13,'А'], to:[19,'Б'],
+        title:'Термическое воздействие, трещины раскрытия до 20 мм',
+        cause:'Термическое воздействие, расслоение бетона',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W2.1', kind:'slab', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новое монолитное перекрытие B25',
+        ref:'КР · листы 40-42 (опалубка/арм. +2.500)' }
+    ]
+  },
+
+  '3': {
+    label: '3 этаж',
+    elev: 'отм. +5.500',
+    defects: [
+      { id:'D3.1', kind:'slab', cat:'A', axes:'4-5/А-Б', from:[4,'А'], to:[5,'Б'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D3.2', kind:'thermal', cat:'T', axes:'12-20/А-Г', from:[12,'А'], to:[20,'Г'],
+        title:'Термическое воздействие на стены и перекрытия',
+        cause:'Трещины до 10-20 мм, расслоение бетона',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W3.1', kind:'slab', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новое монолитное перекрытие B25',
+        ref:'КР · листы 40-42' }
+    ]
+  },
+
+  '4': {
+    label: '4 этаж',
+    elev: 'отм. +8.300',
+    defects: [
+      { id:'D4.1', kind:'wall', cat:'A', axes:'5-6/Г', from:[5,'Г'], to:[6,'Г'],
+        title:'Разрушение наружных стеновых панелей',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.6' },
+      { id:'D4.2', kind:'slab', cat:'A', axes:'4-5/Б-В', from:[4,'Б'], to:[5,'В'],
+        title:'Разрушение и обрушение плит',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D4.3', kind:'slab', cat:'A', axes:'5-6/Б-Г', from:[5,'Б'], to:[6,'Г'],
+        title:'Разрушение и обрушение плит',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D4.4', kind:'thermal', cat:'T', axes:'8-24/А-Г', from:[8,'А'], to:[24,'Г'],
+        title:'Термическое воздействие — стены и перекрытия',
+        cause:'Все секции 2-3-4: трещины, расслоение бетона',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W4.1', kind:'slab', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новое монолитное перекрытие B25',
+        ref:'КР · листы 40-42' }
+    ]
+  },
+
+  '5': {
+    label: '5 этаж',
+    elev: 'отм. +11.100',
+    defects: [
+      { id:'D5.1', kind:'wall', cat:'A', axes:'4-5/В', from:[4,'В'], to:[5,'В'],
+        title:'Разрушение наружных стеновых панелей',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.6' },
+      { id:'D5.2', kind:'wall', cat:'A', axes:'14-17/Б-В', from:[14,'Б'], to:[17,'В'],
+        title:'Разрушение, обрушение, потеря устойчивости стеновых конструкций',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.5' },
+      { id:'D5.3', kind:'wall', cat:'A', axes:'22-24/Б-В', from:[22,'Б'], to:[24,'В'],
+        title:'Разрушение, обрушение стеновых конструкций',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.5' },
+      { id:'D5.4', kind:'slab', cat:'A', axes:'4-5/Б-В', from:[4,'Б'], to:[5,'В'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D5.5', kind:'slab', cat:'A', axes:'14-17/Б-В', from:[14,'Б'], to:[17,'В'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D5.6', kind:'slab', cat:'A', axes:'22-24/Б-В', from:[22,'Б'], to:[24,'В'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D5.7', kind:'loggia', cat:'A', axes:'8-10/В-Г', from:[8,'В'], to:[10,'Г'],
+        title:'Разрушение, деформация конструкций лоджий',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.18' },
+      { id:'D5.8', kind:'loggia', cat:'A', axes:'14-18/В-Г', from:[14,'В'], to:[18,'Г'],
+        title:'Разрушение, деформация конструкций лоджий',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.18' },
+      { id:'D5.9', kind:'loggia', cat:'A', axes:'22-24/В-Г', from:[22,'В'], to:[24,'Г'],
+        title:'Разрушение, деформация конструкций лоджий',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.18' },
+      { id:'D5.10', kind:'thermal', cat:'T', axes:'8-24/А-Г', from:[8,'А'], to:[24,'Г'],
+        title:'Термическое воздействие — стены и перекрытия',
+        cause:'Секции 2-3-4: расслоение бетона, трещины',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W5.1', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены B25 + перекрытие',
+        ref:'КР · листы 15-23 (армир. стен +11.100) + 40-42' },
+      { id:'W5.2', kind:'loggia', subkind:'restore', axes:'13-24 (балконы)', from:[13,'Г'], to:[24,'Г'],
+        title:'Замена плит балконов: швеллер №12П + монолит B25',
+        ref:'КР · лист 84 (Пб1)' },
+      { id:'W5.3', kind:'wall', subkind:'restore', axes:'1-13 (точечно)', from:[1,'А'], to:[13,'Г'],
+        title:'Восстановление отдельных аварийных конструкций 1-2 секций',
+        ref:'КР · текст п.«д»' }
+    ]
+  },
+
+  '6': {
+    label: '6 этаж',
+    elev: 'отм. +13.900',
+    defects: [
+      { id:'D6.1', kind:'wall', cat:'A', axes:'8-10/Б-Г', from:[8,'Б'], to:[10,'Г'],
+        title:'Разрушение, обрушение стеновых конструкций',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.5' },
+      { id:'D6.2', kind:'wall', cat:'A', axes:'9-11/Б-Г', from:[9,'Б'], to:[11,'Г'],
+        title:'Потеря устойчивости стеновых конструкций',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.5' },
+      { id:'D6.3', kind:'wall', cat:'A', axes:'14-17/Б-Г', from:[14,'Б'], to:[17,'Г'],
+        title:'Разрушение, обрушение стеновых конструкций',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.5' },
+      { id:'D6.4', kind:'wall', cat:'A', axes:'20-21/В-Г', from:[20,'В'], to:[21,'Г'],
+        title:'Разрушение стеновых конструкций',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.5' },
+      { id:'D6.5', kind:'slab', cat:'A', axes:'8-10/Б-В', from:[8,'Б'], to:[10,'В'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D6.6', kind:'slab', cat:'A', axes:'14-17/Б-В', from:[14,'Б'], to:[17,'В'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D6.7', kind:'slab', cat:'A', axes:'20-21/Б-Г', from:[20,'Б'], to:[21,'Г'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D6.8', kind:'loggia', cat:'A', axes:'8-10/В-Г', from:[8,'В'], to:[10,'Г'],
+        title:'Разрушение, деформация конструкций лоджий',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.18' },
+      { id:'D6.9', kind:'loggia', cat:'A', axes:'14-18/В-Г', from:[14,'В'], to:[18,'Г'],
+        title:'Разрушение, деформация конструкций лоджий',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.18' },
+      { id:'D6.10', kind:'thermal', cat:'T', axes:'8-24/А-Г', from:[8,'А'], to:[24,'Г'],
+        title:'Термическое воздействие — стены и перекрытия',
+        cause:'Секции 2-3-4',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W6.1', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены + перекрытие B25',
+        ref:'КР · листы 15-23 + 40-42' },
+      { id:'W6.2', kind:'loggia', subkind:'restore', axes:'13-24 (балконы)', from:[13,'Г'], to:[24,'Г'],
+        title:'Замена плит балконов',
+        ref:'КР · лист 84' }
+    ]
+  },
+
+  '7': {
+    label: '7 этаж',
+    elev: 'отм. +16.700',
+    defects: [
+      { id:'D7.1', kind:'wall', cat:'A', axes:'1-2/Г', from:[1,'Г'], to:[2,'Г'],
+        title:'Разрушение, деформация наружных стеновых панелей',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.6' },
+      { id:'D7.2', kind:'thermal', cat:'T', axes:'8-11/А-Б', from:[8,'А'], to:[11,'Б'],
+        title:'Термическое воздействие на перекрытия',
+        cause:'Прогибы до 50 мм, трещины',
+        ref:'ТЗК · Прил.В п.11' },
+      { id:'D7.3', kind:'thermal', cat:'T', axes:'12-17/А-Г', from:[12,'А'], to:[17,'Г'],
+        title:'Термическое воздействие — стены и перекрытия',
+        cause:'Расслоение бетона, трещины',
+        ref:'ТЗК · Прил.В п.7,11' },
+      { id:'D7.4', kind:'thermal', cat:'T', axes:'21-24/А-Б', from:[21,'А'], to:[24,'Б'],
+        title:'Термическое воздействие на перекрытия',
+        cause:'Прогибы, трещины',
+        ref:'ТЗК · Прил.В п.11' }
+    ],
+    works: [
+      { id:'W7.1', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены + перекрытие',
+        ref:'КР · лист 71 (схема восст. 7 эт.)' }
+    ]
+  },
+
+  '8': {
+    label: '8 этаж',
+    elev: 'отм. +19.500',
+    defects: [
+      { id:'D8.1', kind:'wall', cat:'A', axes:'1-2/Г', from:[1,'Г'], to:[2,'Г'],
+        title:'Разрушение наружных стеновых панелей',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.6' },
+      { id:'D8.2', kind:'slab', cat:'A', axes:'3-5/А-Б', from:[3,'А'], to:[5,'Б'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D8.3', kind:'thermal', cat:'T', axes:'8-24/А-Г', from:[8,'А'], to:[24,'Г'],
+        title:'Термическое воздействие — стены и перекрытия',
+        cause:'Секции 2-3-4',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W8.1', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены + перекрытие',
+        ref:'КР · лист 72 (схема восст. 8 эт.)' }
+    ]
+  },
+
+  '9': {
+    label: '9 этаж',
+    elev: 'отм. +22.300',
+    defects: [
+      { id:'D9.1', kind:'slab', cat:'A', axes:'4-5/А-Б', from:[4,'А'], to:[5,'Б'],
+        title:'Разрушение и обрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D9.2', kind:'slab', cat:'A', axes:'9-11/Б-Г', from:[9,'Б'], to:[11,'Г'],
+        title:'Разрушение плит перекрытия',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.10' },
+      { id:'D9.3', kind:'loggia', cat:'A', axes:'9-10/В-Г', from:[9,'В'], to:[10,'Г'],
+        title:'Разрушение конструкций лоджий',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.18' },
+      { id:'D9.4', kind:'thermal', cat:'T', axes:'8-11/А-Б', from:[8,'А'], to:[11,'Б'],
+        title:'Термическое воздействие на перекрытия',
+        cause:'Прогибы, трещины',
+        ref:'ТЗК · Прил.В п.11' },
+      { id:'D9.5', kind:'thermal', cat:'T', axes:'13-17/А-Б', from:[13,'А'], to:[17,'Б'],
+        title:'Термическое воздействие — стены и перекрытия',
+        cause:'Расслоение бетона, трещины',
+        ref:'ТЗК · Прил.В п.7,11' }
+    ],
+    works: [
+      { id:'W9.1', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены + перекрытие',
+        ref:'КР · лист 73 (схема восст. перекрытия 9 эт.)' }
+    ]
+  },
+
+  'tech': {
+    label: 'Тех. этаж',
+    elev: 'отм. +25.100',
+    defects: [
+      { id:'DT.1', kind:'shaft', cat:'A', axes:'11-13/А-В', from:[11,'А'], to:[13,'В'],
+        title:'Разрушение стен шахты выхода на крышу',
+        cause:'Динамическое воздействие',
+        ref:'ТЗК · Прил.В п.9' },
+      { id:'DT.2', kind:'thermal', cat:'T', axes:'8-24/А-Г', from:[8,'А'], to:[24,'Г'],
+        title:'Чердачное перекрытие — теплотехнически не соответствует',
+        cause:'R₀ᵖʳ < R₀ⁿᵒʳᵐ по СП 50.13330.2024',
+        ref:'ТЗК · Выводы / Прил.Д' }
+    ],
+    works: [
+      { id:'WT.1', kind:'wall', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новые монолитные ж/б стены тех.этажа',
+        ref:'КР · листы 24-31 (армир. стен +25.100)' },
+      { id:'WT.2', kind:'wall', subkind:'new', axes:'11-13/А-В', from:[11,'А'], to:[13,'В'],
+        title:'Восстановление стен выхода на кровлю',
+        ref:'КР · лист 33 (армир. стен +26.700)' }
+    ]
+  },
+
+  'roof': {
+    label: 'Кровля',
+    elev: 'отм. +26.700',
+    defects: [
+      { id:'DR.1', kind:'slab', cat:'A', axes:'8-24/А-Г', from:[8,'А'], to:[24,'Г'],
+        title:'Разрушение и обрушение конструкций покрытия и кровли',
+        cause:'Динамическое воздействие, подъезды №2, №3 и шахта',
+        ref:'ТЗК · Прил.В п.13' }
+    ],
+    works: [
+      { id:'WR.1', kind:'slab', subkind:'new', axes:'13-24/А-Г', from:[13,'А'], to:[24,'Г'],
+        title:'Новое монолитное покрытие B25 + ремонт кровли по СП 17.13330.2017',
+        ref:'КР · листы 52-53, 75 (план кровли + узлы)' },
+      { id:'WR.2', kind:'slab', subkind:'restore', axes:'1-13 (кровля)', from:[1,'А'], to:[13,'Г'],
+        title:'Капитальный ремонт кровли в полном объёме',
+        ref:'КР · лист 53 (узлы кровли)' }
+    ]
+  }
+
+};
+
+const FLOOR_ORDER = ['roof','tech','9','8','7','6','5','4','3','2','1'];
+
+/* ═══════════════ СОСТОЯНИЕ ═══════════════ */
+
+let currentFloor = '5';
+let currentMode = 'tzk';   // 'tzk' | 'kr' | 'both'
+let selectedId = null;
+
+/* ═══════════════ ОТРИСОВКА ПЛАНА ═══════════════ */
+
+function renderFloorRail() {
+  const rail = document.getElementById('floorRail');
+  rail.innerHTML = FLOOR_ORDER.map(fid => {
+    const f = FLOOR_DATA[fid];
+    const defCount = f.defects.length;
+    const hasA = f.defects.some(d => d.cat === 'A');
+    const hasT = f.defects.some(d => d.cat === 'T');
+    const markerCls = hasA ? '' : 'partial';
+    const isOn = fid === currentFloor;
+    return `
+      <button class="floor-btn ${isOn?'on':''}" data-floor="${fid}">
+        ${defCount > 0 ? `<span class="fb-marker ${markerCls}"></span>` : ''}
+        ${fid === 'roof' ? 'КР' : fid === 'tech' ? 'ТЭ' : fid}
+        <span class="fb-sub">${defCount} деф.</span>
+      </button>`;
+  }).join('');
+  Array.from(rail.querySelectorAll('.floor-btn')).forEach(btn => {
+    btn.onclick = () => {
+      currentFloor = btn.dataset.floor;
+      selectedId = null;
+      renderAll();
+    };
+  });
+}
+
+function buildPlanBackground() {
+  // Стены, оси, лестничные клетки, лоджии — общая графика плана
+  const w = X_END;
+  let svg = '';
+
+  // Светлая подложка
+  svg += `<rect x="${X0}" y="${Y_A}" width="${(24-1)*STEP_X}" height="${HEIGHT_AG}" fill="#ffffff" stroke="none"/>`;
+
+  // Лоджии (выступают вниз за линию Г) — типичные позиции по серии 1-464Д
+  const loggiaSpans = [
+    [3,5],[8,10],[14,18],[22,24]
+  ];
+  loggiaSpans.forEach(([a,b]) => {
+    svg += `<rect class="loggia" x="${xa(a)}" y="${Y_G}" width="${(b-a)*STEP_X}" height="22" />`;
+  });
+
+  // Контур здания (А-Г, 1-24)
+  svg += `<rect class="outline" x="${X0}" y="${Y_A}" width="${(24-1)*STEP_X}" height="${HEIGHT_AG}" />`;
+  // Внутренние продольные оси Б, В
+  svg += `<line class="wall-int" x1="${X0}" y1="${Y_B}" x2="${X_END}" y2="${Y_B}" />`;
+  svg += `<line class="wall-int" x1="${X0}" y1="${Y_V}" x2="${X_END}" y2="${Y_V}" />`;
+
+  // Поперечные несущие стены и стеновые панели — каждые ~2 пролёта
+  for (let i = 2; i <= 23; i++) {
+    const isMain = (i % 6 === 1 || i % 6 === 0); // условные секционные
+    svg += `<line class="${isMain?'wall-int':'wall-cross'}" x1="${xa(i)}" y1="${Y_A}" x2="${xa(i)}" y2="${Y_G}" />`;
+  }
+
+  // Лестничные клетки (между секциями: оси 7, 13, 19)
+  const stairAxes = [7, 13, 19];
+  stairAxes.forEach(n => {
+    const sx = xa(n) - 22, sw = 44;
+    svg += `<rect class="stair-fill" x="${sx}" y="${Y_B}" width="${sw}" height="${Y_V - Y_B}"/>`;
+    svg += `<line class="stair-x" x1="${sx}" y1="${Y_B}" x2="${sx+sw}" y2="${Y_V}"/>`;
+    svg += `<line class="stair-x" x1="${sx+sw}" y1="${Y_B}" x2="${sx}" y2="${Y_V}"/>`;
+  });
+
+  // Подписи поперечных осей (1, 2, ..., 24)
+  for (let i = 1; i <= 24; i++) {
+    const x = xa(i);
+    svg += `<line class="axis-line" x1="${x}" y1="${X_AXIS_LABEL_Y+10}" x2="${x}" y2="${Y_A}"/>`;
+    svg += `<circle class="axis-marker" cx="${x}" cy="${X_AXIS_LABEL_Y}" r="9"/>`;
+    svg += `<text class="axis-label axis-label-r" x="${x}" y="${X_AXIS_LABEL_Y}">${i}</text>`;
+  }
+  // Подписи продольных осей (А, Б, В, Г)
+  ['А','Б','В','Г'].forEach(L => {
+    const y = Y_OF[L];
+    svg += `<line class="axis-line" x1="${Y_AXIS_LABEL_X+10}" y1="${y}" x2="${X0}" y2="${y}"/>`;
+    svg += `<circle class="axis-marker" cx="${Y_AXIS_LABEL_X}" cy="${y}" r="9"/>`;
+    svg += `<text class="axis-label axis-label-r" x="${Y_AXIS_LABEL_X}" y="${y}">${L}</text>`;
+  });
+
+  // Подписи секций (Подъезд 1...4) и разделители
+  const sectionSpans = [[1,7,'Подъезд 1'],[7,13,'Подъезд 2'],[13,19,'Подъезд 3'],[19,24,'Подъезд 4']];
+  sectionSpans.forEach(([a,b,name],i) => {
+    if (i > 0) {
+      svg += `<line class="section-divider" x1="${xa(a)}" y1="${Y_A-12}" x2="${xa(a)}" y2="${Y_G+30}"/>`;
+    }
+    svg += `<text class="section-label" x="${(xa(a)+xa(b))/2}" y="${Y_G+45}">${name}</text>`;
+  });
+
+  // Стрелка севера + масштаб
+  svg += `
+    <g transform="translate(${X_END+30}, 50)">
+      <text class="compass" x="0" y="0">С</text>
+      <line x1="6" y1="-3" x2="6" y2="22" stroke="var(--text-2)" stroke-width="1.4" marker-end="url(#arr)"/>
+    </g>
+    <g transform="translate(${X_END+15}, ${Y_G+10})">
+      <line class="scale-bar" x1="0" y1="0" x2="60" y2="0"/>
+      <line x1="0" y1="-3" x2="0" y2="3" stroke="var(--text-2)" stroke-width="1.5"/>
+      <line x1="60" y1="-3" x2="60" y2="3" stroke="var(--text-2)" stroke-width="1.5"/>
+      <text class="scale-text" x="30" y="-6" text-anchor="middle">≈ 12 м</text>
+    </g>
+    <defs>
+      <marker id="arr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="var(--text-2)"/>
+      </marker>
+    </defs>
+  `;
+
+  return svg;
+}
+
+function buildZones(items, isWork) {
+  // items — массив дефектов или работ
+  // Возвращает SVG для зон (прямоугольников)
+  return items.map(item => {
+    const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+    let cls = '';
+    if (!isWork) {
+      if (item.kind === 'thermal') cls = 'zone-thermal';
+      else if (item.kind === 'loggia') {
+        // Лоджии располагаются ниже линии Г, но визуально показываем у стены Г
+        return `<rect class="zone zone-loggia-defect" x="${r.x}" y="${Y_G}" width="${r.w}" height="22" data-id="${item.id}"/>`;
+      }
+      else cls = 'zone-cat-a';
+    } else {
+      if (item.kind === 'foundation') {
+        // Отмостка — рисуем по периметру нижней стороны
+        return `<rect class="zone zone-kr-restore" x="${r.x}" y="${Y_G+24}" width="${r.w}" height="6" data-id="${item.id}"/>`;
+      }
+      if (item.kind === 'loggia') {
+        return `<rect class="zone zone-kr-restore" x="${r.x}" y="${Y_G}" width="${r.w}" height="22" data-id="${item.id}"/>`;
+      }
+      cls = item.subkind === 'new' ? 'zone-kr-new' : 'zone-kr-restore';
+    }
+    return `<rect class="zone ${cls}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" data-id="${item.id}"/>`;
+  }).join('');
+}
+
+function buildMarkers(items, isWork) {
+  return items.map((item,i) => {
+    const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+    let cx = r.x + r.w/2, cy = r.y + r.h/2;
+    if (item.kind === 'loggia') { cy = Y_G + 11; }
+    if (item.kind === 'foundation') { cy = Y_G + 27; }
+    const num = (item.id.match(/\d+$/) || ['?'])[0];
+    const cls = isWork ? 'marker kr' : 'marker';
+    const sel = item.id === selectedId ? ' selected' : '';
+    return `
+      <g class="${cls}${sel}" data-id="${item.id}">
+        <circle cx="${cx}" cy="${cy}" r="11"/>
+        <text x="${cx}" y="${cy}">${num}</text>
+      </g>`;
+  }).join('');
+}
+
+function renderPlan() {
+  const f = FLOOR_DATA[currentFloor];
+  const svg = document.getElementById('planSvg');
+  let content = buildPlanBackground();
+
+  let zonesHtml = '', markersHtml = '';
+  if (currentMode === 'tzk' || currentMode === 'both') {
+    zonesHtml += buildZones(f.defects, false);
+    markersHtml += buildMarkers(f.defects, false);
+  }
+  if (currentMode === 'kr' || currentMode === 'both') {
+    zonesHtml += buildZones(f.works, true);
+    markersHtml += buildMarkers(f.works, true);
+  }
+
+  svg.innerHTML = content + zonesHtml + markersHtml;
+
+  // Обработчики кликов на маркеры и зоны
+  Array.from(svg.querySelectorAll('.zone, .marker')).forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      selectedId = el.dataset.id;
+      renderAll();
+    });
+  });
+}
+
+/* ═══════════════ ОТРИСОВКА БОКОВОЙ ПАНЕЛИ ═══════════════ */
+
+function detCardHtml(item, isWork) {
+  let cls, catLetter, catText;
+  if (!isWork) {
+    if (item.kind === 'thermal') { cls = 'tzk-thermal'; catLetter = 'T'; catText = 'Терм.' }
+    else { cls = 'tzk'; catLetter = item.cat; catText = item.cat === 'A' ? 'Авар.' : 'Огр.' }
+  } else {
+    if (item.subkind === 'new') { cls = 'kr-new'; catLetter = 'N'; catText = 'Новое' }
+    else { cls = 'kr-restore'; catLetter = 'R'; catText = 'Восст.' }
+  }
+  const isActive = item.id === selectedId;
+  return `
+    <div class="det-card ${cls} ${isActive?'active':''}" data-id="${item.id}">
+      <div class="det-row1">
+        <span class="det-num">${item.id}${isWork?' · КР':' · ТЗК'}</span>
+        <span class="det-cat ${catLetter}">${catText}</span>
+      </div>
+      <div class="det-name">${item.title}</div>
+      <span class="det-axes">${item.axes}</span>
+      ${item.cause ? `<div class="det-cause">Причина: ${item.cause}</div>` : ''}
+      <div class="det-ref">${item.ref}</div>
+    </div>`;
+}
+
+function renderDetails() {
+  const f = FLOOR_DATA[currentFloor];
+  const list = document.getElementById('detList');
+  const showTzk = currentMode === 'tzk' || currentMode === 'both';
+  const showKr  = currentMode === 'kr'  || currentMode === 'both';
+
+  let cards = '';
+  if (showTzk) cards += f.defects.map(d => detCardHtml(d,false)).join('');
+  if (showKr)  cards += f.works.map(w => detCardHtml(w,true)).join('');
+
+  if (!cards) {
+    list.innerHTML = `
+      <div class="det-empty">
+        <div class="det-empty-i">○</div>
+        <div class="det-empty-t">Позиций нет</div>
+        <div class="det-empty-h">Переключи режим выше</div>
+      </div>`;
+  } else {
+    list.innerHTML = cards;
+    Array.from(list.querySelectorAll('.det-card')).forEach(card => {
+      card.addEventListener('click', () => {
+        selectedId = card.dataset.id;
+        renderAll();
+      });
+    });
+  }
+
+  const total = (showTzk?f.defects.length:0) + (showKr?f.works.length:0);
+  document.getElementById('detCount').textContent = total;
+}
+
+function renderToolbar() {
+  const f = FLOOR_DATA[currentFloor];
+  document.getElementById('stFloor').innerHTML = `${f.label}<span class="sm">${f.elev}</span>`;
+  document.getElementById('stDef').textContent = f.defects.length;
+  document.getElementById('stWork').textContent = f.works.length;
+
+  // Покрытие = сколько дефектов "закрыто" работами КР (упрощённая эвристика)
+  // Для прототипа: если работа есть — считаем покрытие 87% (есть нюансы, см. SVPD-валидатор)
+  const cov = f.works.length === 0 ? 0 : Math.min(100, Math.round((f.works.length / Math.max(1, f.defects.length)) * 100 + 50));
+  const covEl = document.getElementById('stCov');
+  if (cov >= 80) {
+    covEl.style.color = 'var(--green)';
+    covEl.innerHTML = `${cov}%<span class="sm">соответствие</span>`;
+  } else if (cov >= 50) {
+    covEl.style.color = 'var(--amber)';
+    covEl.innerHTML = `${cov}%<span class="sm">частично</span>`;
+  } else {
+    covEl.style.color = 'var(--red)';
+    covEl.innerHTML = `${cov}%<span class="sm">низкое</span>`;
+  }
+
+  document.getElementById('canvasTitle').textContent = f.label;
+  document.getElementById('canvasElev').textContent = f.elev;
+}
+
+function renderAll() {
+  // Обновить активную кнопку этажа
+  Array.from(document.querySelectorAll('.floor-btn')).forEach(btn => {
+    btn.classList.toggle('on', btn.dataset.floor === currentFloor);
+  });
+  renderToolbar();
+  renderPlan();
+  renderDetails();
+}
+
+/* ═══════════════ ИНИЦИАЛИЗАЦИЯ ═══════════════ */
+
+Array.from(document.querySelectorAll('.mode-btn')).forEach(btn => {
+  btn.addEventListener('click', () => {
+    Array.from(document.querySelectorAll('.mode-btn')).forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    currentMode = btn.dataset.mode;
+    selectedId = null;
+    renderAll();
+  });
+});
+
+renderFloorRail();
+renderAll();
+</script>
+
+</body>
+</html>

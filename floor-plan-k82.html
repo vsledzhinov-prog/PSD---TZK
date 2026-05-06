@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КапРем · Исполнительные схемы L1 · Киевская 82</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;--surface:#ffffff;--surface-2:#f1f5f9;--surface-3:#fafbfd;
+  --border:#e4e9f0;--border-2:#d8dfe8;--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;
+  --orange:#f97316;--cyan:#0891b2;--green:#16a34a;--green-bg:#dcfce7;
+  --amber:#d97706;--amber-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2;
+  --purple:#7c3aed;--purple-bg:#ede9fe;--blue:#2563eb;--blue-bg:#dbeafe;
+  --slate:#64748b;--slate-bg:#f1f5f9;
+  --cat-a:#dc2626;--cat-a-bg:rgba(220,38,38,.18);--cat-a-stroke:rgba(220,38,38,.55);
+  --cat-b:#d97706;--cat-b-bg:rgba(217,119,6,.16);--cat-b-stroke:rgba(217,119,6,.45);
+  --kr-new:#0891b2;--kr-new-bg:rgba(8,145,178,.18);--kr-new-stroke:rgba(8,145,178,.55);
+  --kr-restore:#16a34a;--kr-restore-bg:rgba(22,163,74,.13);--kr-restore-stroke:rgba(22,163,74,.45);
+  --kr-type1:#16a34a;--kr-type1-bg:rgba(22,163,74,.16);
+  --kr-type2:#2563eb;--kr-type2-bg:rgba(37,99,235,.13);
+  --kr-type3:#d97706;--kr-type3-bg:rgba(217,119,6,.13);
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Golos Text',-apple-system,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+.app{max-width:1500px;margin:0 auto;padding:24px 24px 60px}
+.header{margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.header-l{flex:1;min-width:300px}
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:900;color:#fff;font-size:16px}
+.brand-name{font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px}
+.brand-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-2);text-transform:uppercase;letter-spacing:.12em}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px;font-weight:700}
+h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.subtitle{color:var(--text-2);font-size:13px;margin-top:4px}
+.cipher-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cipher{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:5px;background:var(--surface-2);color:var(--text-2)}
+.modes{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:3px;gap:2px}
+.mode-btn{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:10px 18px;border-radius:8px;background:transparent;border:none;color:var(--text-2);cursor:pointer;text-transform:uppercase;letter-spacing:.06em;transition:all .15s;display:flex;align-items:center;gap:7px}
+.mode-btn:hover{color:var(--text);background:var(--surface-2)}
+.mode-btn.on{background:var(--text);color:#fff}
+.mode-dot{width:8px;height:8px;border-radius:2px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
+.tb-stats{display:flex;gap:24px;align-items:center}
+.tb-stat{display:flex;flex-direction:column}
+.tb-stat-l{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.tb-stat-v{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.1;margin-top:3px}
+.tb-stat-v .sm{font-size:13px;color:var(--text-3);font-weight:600;margin-left:4px}
+
+.layout{display:grid;grid-template-columns:64px 1fr 340px;gap:14px;align-items:flex-start}
+.floors{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;gap:3px;position:sticky;top:16px}
+.floor-btn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11.5px;padding:11px 4px;border-radius:8px;background:transparent;border:none;color:var(--text-2);cursor:pointer;text-align:center;line-height:1;position:relative;transition:all .12s}
+.floor-btn:hover{background:var(--surface-2);color:var(--text)}
+.floor-btn.on{background:var(--text);color:#fff}
+.floor-btn .fb-sub{font-size:8.5px;color:var(--text-3);margin-top:3px;display:block;font-weight:600}
+.floor-btn.on .fb-sub{color:rgba(255,255,255,.6)}
+.floor-btn .fb-marker{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.floor-btn .fb-marker.partial{background:var(--amber)}
+
+.canvas{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;overflow-x:auto;position:relative}
+.canvas-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.canvas-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px}
+.canvas-elev{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-2);background:var(--surface-2);padding:4px 9px;border-radius:5px;font-weight:600}
+.canvas-hint{font-size:11px;color:var(--text-3);margin-top:6px;font-style:italic}
+
+.plan-wrap{position:relative;width:100%;border-radius:10px;background:var(--surface-3);border:1px solid var(--border);padding:14px 10px;min-width:1380px;overflow-x:auto}
+svg.plan{width:100%;height:auto;display:block;min-width:1360px}
+
+.outline{fill:none;stroke:var(--text);stroke-width:2.4}
+.wall-int{fill:none;stroke:var(--text-2);stroke-width:1.4}
+.wall-cross{fill:none;stroke:var(--text-2);stroke-width:1}
+.stair-fill{fill:var(--surface-2);stroke:var(--text-2);stroke-width:1}
+.stair-x{stroke:var(--text-3);stroke-width:.8}
+.lift-fill{fill:var(--surface-2);stroke:var(--text-2);stroke-width:1}
+.balcony{fill:rgba(148,163,184,.10);stroke:var(--text-3);stroke-width:.8;stroke-dasharray:2 2}
+
+.axis-label{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9px;fill:var(--text-2);text-anchor:middle;dominant-baseline:middle}
+.axis-label-r{fill:var(--text)}
+.axis-line{stroke:var(--border-2);stroke-width:.5;stroke-dasharray:2 3}
+.axis-marker{fill:var(--surface);stroke:var(--text);stroke-width:1}
+
+.section-label{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9.5px;fill:var(--text-3);text-anchor:middle;text-transform:uppercase;letter-spacing:.12em}
+.section-divider{stroke:var(--border-2);stroke-width:1;stroke-dasharray:4 4}
+
+.compass{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10px;fill:var(--text-2)}
+
+.zone{cursor:pointer;transition:opacity .12s}
+.zone:hover{opacity:.85}
+
+.zone-cat-a{fill:var(--cat-a-bg);stroke:var(--cat-a-stroke);stroke-width:1.2}
+.zone-slab-defect{fill:var(--cat-a-bg);stroke:var(--cat-a-stroke);stroke-width:1.2}
+.zone-balcony-defect{fill:var(--cat-a-bg);stroke:var(--cat-a-stroke);stroke-width:1.5}
+
+.zone-kr-new{fill:var(--kr-new-bg);stroke:var(--kr-new-stroke);stroke-width:1.2}
+.zone-kr-type1{fill:var(--kr-type1-bg);stroke:var(--kr-type1);stroke-width:1;stroke-dasharray:none}
+.zone-kr-type2{fill:var(--kr-type2-bg);stroke:var(--kr-type2);stroke-width:1;stroke-dasharray:5 3}
+.zone-kr-type3{fill:var(--kr-type3-bg);stroke:var(--kr-type3);stroke-width:1.2;stroke-dasharray:2 2}
+
+.marker{cursor:pointer}
+.marker circle{fill:var(--surface);stroke:var(--cat-a);stroke-width:1.8;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
+.marker text{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:9px;fill:var(--cat-a);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.marker.kr circle{stroke:var(--kr-new)}
+.marker.kr text{fill:var(--kr-new)}
+.marker.selected circle{fill:var(--cat-a);stroke:var(--cat-a)}
+.marker.selected text{fill:#fff}
+.marker.kr.selected circle{fill:var(--kr-new);stroke:var(--kr-new)}
+.marker.kr.selected text{fill:#fff}
+
+.details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+.det-hdr{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.det-count{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--text);color:#fff;padding:2px 7px;border-radius:5px}
+.det-empty{text-align:center;padding:32px 20px;color:var(--text-3)}
+.det-empty-i{font-size:32px;margin-bottom:10px;opacity:.5}
+.det-empty-t{font-size:13px;font-weight:600;color:var(--text-2)}
+.det-empty-h{font-size:11.5px;margin-top:5px;color:var(--text-3)}
+.det-list{display:flex;flex-direction:column;gap:8px}
+.det-card{border:1px solid var(--border);border-radius:11px;padding:12px;cursor:pointer;transition:all .15s;background:var(--surface-3)}
+.det-card:hover{border-color:var(--border-2);background:var(--surface-2)}
+.det-card.active{border-color:var(--text);background:var(--surface)}
+.det-card.tzk{border-left:3px solid var(--cat-a)}
+.det-card.kr-new{border-left:3px solid var(--kr-new)}
+.det-card.kr-type1{border-left:3px solid var(--kr-type1)}
+.det-card.kr-type2{border-left:3px solid var(--kr-type2)}
+.det-card.kr-type3{border-left:3px solid var(--kr-type3)}
+.det-row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px}
+.det-num{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:var(--text-3);letter-spacing:.05em}
+.det-cat{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px}
+.det-cat.A{background:var(--red-bg);color:var(--cat-a)}
+.det-cat.N{background:var(--blue-bg);color:var(--kr-new)}
+.det-cat.T1{background:var(--green-bg);color:var(--kr-type1)}
+.det-cat.T2{background:var(--blue-bg);color:var(--kr-type2)}
+.det-cat.T3{background:var(--amber-bg);color:var(--kr-type3)}
+.det-name{font-weight:700;font-size:13px;line-height:1.3;margin-bottom:4px}
+.det-axes{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text);background:var(--surface-2);padding:3px 7px;border-radius:5px;display:inline-block;margin-bottom:6px}
+.det-desc{font-size:12px;color:var(--text-2);line-height:1.45}
+.det-cause{font-size:10.5px;color:var(--text-3);margin-top:6px;font-family:'JetBrains Mono',monospace}
+.det-ref{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-3);margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)}
+
+.legend{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center}
+.lg-title{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.12em}
+.lg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2)}
+.lg-swatch{width:18px;height:12px;border-radius:3px;border:1px solid}
+.lg-cat-a{background:var(--cat-a-bg);border-color:var(--cat-a-stroke)}
+.lg-kr-new{background:var(--kr-new-bg);border-color:var(--kr-new-stroke)}
+.lg-kr-t1{background:var(--kr-type1-bg);border-color:var(--kr-type1)}
+.lg-kr-t2{background:var(--kr-type2-bg);border-color:var(--kr-type2)}
+.lg-kr-t3{background:var(--kr-type3-bg);border-color:var(--kr-type3)}
+.lg-marker{width:18px;height:18px;border-radius:50%;background:var(--surface);border:2px solid var(--cat-a);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;color:var(--cat-a)}
+
+.note{margin-top:20px;background:var(--blue-bg);border:1px solid #93c5fd;border-radius:13px;padding:18px 20px;font-size:13px;line-height:1.55;color:#1e3a8a}
+.note strong{color:#1e40af}
+.note-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;color:#1e40af;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.note-title::before{content:'i';font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;background:#2563eb;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:italic}
+
+@media(max-width:1280px){.layout{grid-template-columns:56px 1fr;}.details{grid-column:1/-1;position:static;max-height:none}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.floors{flex-direction:row;overflow-x:auto;position:static}.floor-btn{padding:8px 12px;flex-shrink:0}}
+
+/* === BACK TO HUB BUTTON (HUB INTEGRATION) === */
+.kaprem-back-hub{
+  position:fixed;top:18px;right:18px;z-index:9999;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:11px;
+  background:#0f172a;color:#fff;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.06em;
+  text-decoration:none;
+  box-shadow:0 4px 14px -2px rgba(15,23,42,.25);
+  transition:all .12s;border:none;cursor:pointer;
+}
+.kaprem-back-hub:hover{background:#000;transform:translateY(-1px);box-shadow:0 6px 18px -3px rgba(15,23,42,.35)}
+.kaprem-back-hub svg{width:14px;height:14px}
+@media(max-width:520px){
+  .kaprem-back-hub{top:12px;right:12px;padding:8px 10px;font-size:10px}
+  .kaprem-back-hub span{display:none}
+}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="kaprem-back-hub" title="К списку объектов">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  <span>В&nbsp;хаб</span>
+</a>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-l">
+      <div class="brand-row">
+        <div class="brand-mark">К</div>
+        <div>
+          <div class="brand-name">КапРем · Исполнительные схемы</div>
+          <div class="brand-sub">Уровень 1 · Smart Underlay · Объект №3</div>
+        </div>
+      </div>
+      <div class="kicker">Поэтажная карта дефектов и работ</div>
+      <h1>План этажа · сопоставление ТЗК ↔ КР</h1>
+      <div class="subtitle">МКД, ДНР, г.&nbsp;Мариуполь, ул.&nbsp;Киевская, д.&nbsp;82&nbsp;(доп.1) · 9&nbsp;этажей · 4&nbsp;подъезда · 89,37 × 13,55 м · серия 1-464Д модифиц. · 1985 г. (физ. износ 61,59%)</div>
+      <div class="cipher-row">
+        <span class="cipher" style="border-left:2px solid var(--cyan);padding-left:7px">ТЗК · 109/22-СК-ТЗ</span>
+        <span class="cipher" style="border-left:2px solid var(--orange);padding-left:7px">КР · Т2-3-2022-14-КР</span>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn on" data-mode="tzk">
+        <span class="mode-dot" style="background:var(--cat-a)"></span>ТЗК
+      </button>
+      <button class="mode-btn" data-mode="kr">
+        <span class="mode-dot" style="background:var(--kr-new)"></span>КР
+      </button>
+      <button class="mode-btn" data-mode="both">
+        <span class="mode-dot" style="background:linear-gradient(90deg,var(--cat-a) 50%,var(--kr-new) 50%)"></span>Сравнение
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-stats">
+      <div class="tb-stat">
+        <span class="tb-stat-l">Текущий этаж</span>
+        <span class="tb-stat-v" id="stFloor">8 этаж<span class="sm">отм. +21.000</span></span>
+      </div>
+      <div class="tb-stat">
+        <span class="tb-stat-l">Дефектов на этаже</span>
+        <span class="tb-stat-v" id="stDef">5</span>
+      </div>
+      <div class="tb-stat">
+        <span class="tb-stat-l">Работ КР на этаже</span>
+        <span class="tb-stat-v" id="stWork">3</span>
+      </div>
+      <div class="tb-stat">
+        <span class="tb-stat-l">Покрытие</span>
+        <span class="tb-stat-v" id="stCov" style="color:var(--green)">90%<span class="sm">соответствие</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="floors" id="floorRail"></div>
+
+    <div class="canvas">
+      <div class="canvas-hdr">
+        <div class="canvas-title" id="canvasTitle">8 этаж</div>
+        <div class="canvas-elev" id="canvasElev">отм. +21.000</div>
+      </div>
+      <div class="canvas-hint" id="canvasHint">Кликни маркер на плане или карточку справа — увидишь детали. План длинный — прокрутка по горизонтали.</div>
+
+      <div class="plan-wrap">
+        <svg class="plan" viewBox="0 0 1380 280" preserveAspectRatio="xMidYMid meet" id="planSvg"></svg>
+      </div>
+    </div>
+
+    <aside class="details">
+      <div class="det-hdr">
+        <span>Список позиций · этаж 8</span>
+        <span class="det-count" id="detCount">8</span>
+      </div>
+      <div id="detList"></div>
+    </aside>
+  </div>
+
+  <div class="legend">
+    <span class="lg-title">Легенда</span>
+    <div class="lg-item"><span class="lg-swatch lg-cat-a"></span>Аварийное (А) · ТЗК</div>
+    <div class="lg-item"><span class="lg-swatch lg-kr-new"></span>Демонтаж + новые конструкции · КР</div>
+    <div class="lg-item"><span class="lg-swatch lg-kr-t1"></span>Тип 1 · восст. блоков</div>
+    <div class="lg-item"><span class="lg-swatch lg-kr-t2"></span>Тип 2 · заделка трещин</div>
+    <div class="lg-item"><span class="lg-swatch lg-kr-t3"></span>Тип 3 · захватка</div>
+    <div class="lg-item"><span class="lg-marker">8</span>Маркер (кликабельный)</div>
+  </div>
+
+  <div class="note">
+    <div class="note-title">Особенности объекта Киевская 82</div>
+    Здание <strong>длинное (89,37 м, 57 осей по длинной стороне)</strong>, серия 1-464Д модифиц., 4 подъезда. Дефекты концентрируются на <strong>4 узлах</strong>: оси 1-5 (торец на западе), оси 27-37 (центр-восток), оси 46-53 (восточная часть) и 55-57 (восточный торец). Уникальная особенность КР — <strong>3 типа восстановления</strong>: Тип 1 (замена блоков), Тип 2 (заделка трещин), Тип 3 (захватка по осям 56-57). Это даёт хорошую основу для импорта в СВПД с автоматической классификацией зон.
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+/* ═══════════════ ГЕОМЕТРИЯ ═══════════════ */
+// 57 осей по длинной стороне, А-Г по короткой (ширина 13,55 м)
+// Здание прямоугольное, делится на 4 подъезда
+
+const X0 = 30, STEP_X = 23;            // 57 осей × 23 = 1311 + поля
+const xa = (n) => X0 + (n - 1) * STEP_X;
+
+const Y_A = 60, Y_B = 105, Y_V = 145, Y_G = 200;
+const Y_OF = { 'А': Y_A, 'Б': Y_B, 'В': Y_V, 'Г': Y_G };
+const ya = (letter) => Y_OF[letter];
+
+const X_END = xa(57);
+const HEIGHT_AG = Y_G - Y_A;
+
+const X_AXIS_LABEL_Y = 30;
+const Y_AXIS_LABEL_X = 18;
+
+function rect(x1, x2, yTop, yBot) {
+  return { x: xa(x1), y: ya(yTop), w: (x2 - x1) * STEP_X, h: ya(yBot) - ya(yTop) };
+}
+
+/* ═══════════════ ДАННЫЕ ═══════════════ */
+
+const FLOOR_DATA = {
+
+  '1': {
+    label: '1 этаж', elev: 'отм. +0.000',
+    defects: [
+      { id:'D1.1', kind:'slab', cat:'A', axes:'1 эт. оси 55-57/А-Г', from:[55,'А'], to:[57,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D1.2', kind:'wall', cat:'A', axes:'1 эт. оси 46-48/Г', from:[46,'Г'], to:[48,'Г'],
+        title:'Аварийные наружные стены', cause:'', ref:'ТЗК §3.2' },
+      { id:'D1.3', kind:'wall-int', cat:'A', axes:'1-3 эт. оси 46-48/В-Г, 55-56/Б-Г', from:[46,'В'], to:[48,'Г'],
+        title:'Аварийные внутренние стены и перегородки', cause:'1-3 этажи', ref:'ТЗК §3.2' },
+      { id:'D1.4', kind:'wall-int', cat:'A', axes:'1-3 эт. оси 55-56/Б-Г', from:[55,'Б'], to:[56,'Г'],
+        title:'Аварийные внутренние стены и перегородки', cause:'1-3 этажи', ref:'ТЗК §3.2' }
+    ],
+    works: [
+      { id:'W1.1', kind:'slab-new', subkind:'new', axes:'оси 55-57/Б-Г', from:[55,'Б'], to:[57,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.1, 2.1' }
+    ]
+  },
+
+  '2': {
+    label: '2 этаж', elev: 'отм. +2.700',
+    defects: [
+      { id:'D2.1', kind:'slab', cat:'A', axes:'2 эт. оси 53-57/А-Г', from:[53,'А'], to:[57,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D2.2', kind:'wall-int', cat:'A', axes:'1-3 эт. оси 46-48/В-Г', from:[46,'В'], to:[48,'Г'],
+        title:'Аварийные внутренние стены и перегородки', cause:'', ref:'ТЗК §3.2' },
+      { id:'D2.3', kind:'wall-int', cat:'A', axes:'1-3 эт. оси 55-56/Б-Г', from:[55,'Б'], to:[56,'Г'],
+        title:'Аварийные внутренние стены и перегородки', cause:'', ref:'ТЗК §3.2' }
+    ],
+    works: [
+      { id:'W2.1', kind:'slab-new', subkind:'new', axes:'оси 53-57/Б-Г', from:[53,'Б'], to:[57,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.2, 2.1' }
+    ]
+  },
+
+  '3': {
+    label: '3 этаж', elev: 'отм. +5.400',
+    defects: [
+      { id:'D3.1', kind:'slab', cat:'A', axes:'3 эт. оси 56-57/В-Г', from:[56,'В'], to:[57,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D3.2', kind:'wall-int', cat:'A', axes:'1-3 эт. оси 46-48/В-Г', from:[46,'В'], to:[48,'Г'],
+        title:'Аварийные внутренние стены', cause:'', ref:'ТЗК §3.2' },
+      { id:'D3.3', kind:'wall-int', cat:'A', axes:'1-3 эт. оси 55-56/Б-Г', from:[55,'Б'], to:[56,'Г'],
+        title:'Аварийные внутренние стены и перегородки', cause:'', ref:'ТЗК §3.2' }
+    ],
+    works: [
+      { id:'W3.1', kind:'slab-new', subkind:'new', axes:'оси 56-57/В-Г', from:[56,'В'], to:[57,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.3, 2.1' },
+      { id:'W3.2', kind:'wall-type3', subkind:'type3', axes:'захватка 56-57/В-Г, 56/В-Г', from:[56,'В'], to:[57,'Г'],
+        title:'Восстановление стен — Тип 3 (захватка)', ref:'КР · лист 1.10' }
+    ]
+  },
+
+  '7': {
+    label: '7 этаж', elev: 'отм. +18.000',
+    defects: [
+      { id:'D7.1', kind:'slab', cat:'A', axes:'7 эт. оси 1-2/В-Г', from:[1,'В'], to:[2,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D7.2', kind:'slab', cat:'A', axes:'7 эт. оси 29-35/Б-Г', from:[29,'Б'], to:[35,'Г'],
+        title:'Аварийные плиты перекрытия (центральная зона)', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D7.3', kind:'wall', cat:'A', axes:'7-8 эт. оси 45-47/Г', from:[45,'Г'], to:[47,'Г'],
+        title:'Аварийные наружные стены', cause:'', ref:'ТЗК §3.2' },
+      { id:'D7.4', kind:'wall-int', cat:'A', axes:'7-9 эт. оси 1-4/А-Г', from:[1,'А'], to:[4,'Г'],
+        title:'Внутренние стены 7-9 эт.', cause:'', ref:'ТЗК §3.2' },
+      { id:'D7.5', kind:'wall-int', cat:'A', axes:'7-9 эт. оси 10-18/А-Г', from:[10,'А'], to:[18,'Г'],
+        title:'Внутренние стены 7-9 эт.', cause:'', ref:'ТЗК §3.2' },
+      { id:'D7.6', kind:'wall-int', cat:'A', axes:'7-9 эт. оси 27-37/А-Г', from:[27,'А'], to:[37,'Г'],
+        title:'Внутренние стены 7-9 эт.', cause:'', ref:'ТЗК §3.2' },
+      { id:'D7.7', kind:'wall-int', cat:'A', axes:'7-9 эт. оси 46-54/В-Г', from:[46,'В'], to:[54,'Г'],
+        title:'Внутренние стены 7-9 эт.', cause:'', ref:'ТЗК §3.2' }
+    ],
+    works: [
+      { id:'W7.1', kind:'slab-new', subkind:'new', axes:'оси 1-2/В-Г', from:[1,'В'], to:[2,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.4, 2.2' },
+      { id:'W7.2', kind:'slab-new', subkind:'new', axes:'оси 29-35/А-Г (расш.)', from:[29,'А'], to:[35,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.4, 2.2' },
+      { id:'W7.3', kind:'wall-type1', subkind:'type1', axes:'локально (Тип 1)', from:[27,'А'], to:[37,'Г'],
+        title:'Восстановление стеновых блоков — Тип 1', ref:'КР · лист 1.8' }
+    ]
+  },
+
+  '8': {
+    label: '8 этаж', elev: 'отм. +21.000',
+    defects: [
+      { id:'D8.1', kind:'slab', cat:'A', axes:'8 эт. оси 1-5/В-Г', from:[1,'В'], to:[5,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D8.2', kind:'slab', cat:'A', axes:'8 эт. оси 29-36/А-Г', from:[29,'А'], to:[36,'Г'],
+        title:'Аварийные плиты перекрытия (центральная зона)', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D8.3', kind:'wall', cat:'A', axes:'7-8 эт. оси 45-47/Г', from:[45,'Г'], to:[47,'Г'],
+        title:'Аварийные наружные стены', cause:'', ref:'ТЗК §3.2' },
+      { id:'D8.4', kind:'wall', cat:'A', axes:'8 эт. оси 9-12/Г', from:[9,'Г'], to:[12,'Г'],
+        title:'Аварийные наружные стены', cause:'', ref:'ТЗК §3.2' },
+      { id:'D8.5', kind:'balcony', cat:'A', axes:'8 эт. оси 44-46/Г', from:[44,'Г'], to:[46,'Г'],
+        title:'АВАРИЙНЫЕ БАЛКОНЫ', cause:'8 этаж', ref:'ТЗК §3.6' }
+    ],
+    works: [
+      { id:'W8.1', kind:'slab-new', subkind:'new', axes:'оси 1-5/В-Г', from:[1,'В'], to:[5,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.5, 2.3' },
+      { id:'W8.2', kind:'slab-new', subkind:'new', axes:'оси 29-37/А-Г', from:[29,'А'], to:[37,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.5, 2.3' },
+      { id:'W8.3', kind:'wall-new', subkind:'new', axes:'2-3/В-Г, 14/В-Г, 29-37/А-Г', from:[29,'А'], to:[37,'Г'],
+        title:'Монолитные ж/б стены 8 этажа', ref:'КР · лист 2.6' },
+      { id:'W8.4', kind:'balcony-restore', subkind:'restore', axes:'оси 44-46/Г', from:[44,'Г'], to:[46,'Г'],
+        title:'Балкон Б1 + восстановление', ref:'КР · лист 3.4, 3.7' }
+    ]
+  },
+
+  '9': {
+    label: '9 этаж', elev: 'отм. +24.000',
+    defects: [
+      { id:'D9.1', kind:'slab', cat:'A', axes:'9 эт. оси 1-5/А-Г', from:[1,'А'], to:[5,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D9.2', kind:'slab', cat:'A', axes:'9 эт. оси 27-37/А-Г', from:[27,'А'], to:[37,'Г'],
+        title:'Аварийные плиты перекрытия (центральная зона)', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D9.3', kind:'slab', cat:'A', axes:'9 эт. оси 46-50/В-Г', from:[46,'В'], to:[50,'Г'],
+        title:'Аварийные плиты перекрытия', cause:'Динамическое воздействие', ref:'ТЗК §3.3' },
+      { id:'D9.4', kind:'wall', cat:'A', axes:'9 и тех. эт. оси 1-4/Г', from:[1,'Г'], to:[4,'Г'],
+        title:'Аварийные наружные стены', cause:'', ref:'ТЗК §3.2' }
+    ],
+    works: [
+      { id:'W9.1', kind:'slab-new', subkind:'new', axes:'оси 1-5/А-Г', from:[1,'А'], to:[5,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.6, 2.4' },
+      { id:'W9.2', kind:'slab-new', subkind:'new', axes:'оси 12-14/А-Г (расш.)', from:[12,'А'], to:[14,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.6, 2.4' },
+      { id:'W9.3', kind:'slab-new', subkind:'new', axes:'оси 27-38/А-Г', from:[27,'А'], to:[38,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.6, 2.4' },
+      { id:'W9.4', kind:'slab-new', subkind:'new', axes:'оси 46-53/В-Г', from:[46,'В'], to:[53,'Г'],
+        title:'Демонтаж + монолитное перекрытие В25', ref:'КР · лист 1.6, 2.4' },
+      { id:'W9.5', kind:'wall-new', subkind:'new', axes:'1-4/А-Г, 29-35/А-Г', from:[1,'А'], to:[4,'Г'],
+        title:'Монолитные ж/б стены 9 этажа', ref:'КР · лист 2.6' },
+      { id:'W9.6', kind:'stairs-new', subkind:'new', axes:'оси 49-52/В-Г', from:[49,'В'], to:[52,'Г'],
+        title:'Монолитный лестничный пролёт', ref:'КР · лист 2.5' }
+    ]
+  },
+
+  'tech': {
+    label: 'Тех. этаж', elev: 'отм. +24.500',
+    defects: [
+      { id:'DT.1', kind:'wall', cat:'A', axes:'тех. эт. ось 1/А-Г', from:[1,'А'], to:[1,'Г'],
+        title:'Аварийная наружная стена тех.&nbsp;этажа (торец)', cause:'', ref:'ТЗК §3.2' },
+      { id:'DT.2', kind:'wall', cat:'A', axes:'тех. эт. оси 1-4/Г', from:[1,'Г'], to:[4,'Г'],
+        title:'Аварийная наружная стена', cause:'', ref:'ТЗК §3.2' },
+      { id:'DT.3', kind:'wall-int', cat:'A', axes:'тех. эт. оси 1-4/А-Г', from:[1,'А'], to:[4,'Г'],
+        title:'Внутренние стены 7-9 и тех. этажей', cause:'', ref:'ТЗК §3.2' },
+      { id:'DT.4', kind:'wall-int', cat:'A', axes:'тех. эт. оси 27-37/А-Г', from:[27,'А'], to:[37,'Г'],
+        title:'Внутренние стены 7-9 и тех. этажей', cause:'', ref:'ТЗК §3.2' },
+      { id:'DT.5', kind:'wall-int', cat:'A', axes:'тех. эт. оси 46-54/В-Г', from:[46,'В'], to:[54,'Г'],
+        title:'Внутренние стены 7-9 и тех. этажей', cause:'', ref:'ТЗК §3.2' },
+      { id:'DT.6', kind:'balcony', cat:'A', axes:'козырьки балконов 1-2/Г', from:[1,'Г'], to:[2,'Г'],
+        title:'АВАРИЙНЫЕ КОЗЫРЬКИ БАЛКОНОВ', cause:'тех.&nbsp;этаж', ref:'ТЗК §3.6' },
+      { id:'DT.7', kind:'balcony', cat:'A', axes:'козырьки балконов 13-14/Г', from:[13,'Г'], to:[14,'Г'],
+        title:'АВАРИЙНЫЕ КОЗЫРЬКИ БАЛКОНОВ', cause:'тех.&nbsp;этаж', ref:'ТЗК §3.6' }
+    ],
+    works: [
+      { id:'WT.1', kind:'wall-new', subkind:'new', axes:'оси 1-5/А-Г', from:[1,'А'], to:[5,'Г'],
+        title:'Демонтаж + монолитные ж/б стены', ref:'КР · лист 1.7, 2.7' },
+      { id:'WT.2', kind:'wall-new', subkind:'new', axes:'оси 29-37/А-Г', from:[29,'А'], to:[37,'Г'],
+        title:'Демонтаж + монолитные ж/б стены', ref:'КР · лист 1.7, 2.7' },
+      { id:'WT.3', kind:'wall-new', subkind:'new', axes:'оси 46-53/В-Г', from:[46,'В'], to:[53,'Г'],
+        title:'Демонтаж + монолитные ж/б стены', ref:'КР · лист 1.7, 2.7' }
+    ]
+  },
+
+  'roof': {
+    label: 'Кровля', elev: 'отм. +25.550',
+    defects: [
+      { id:'DR.1', kind:'roof-slab', cat:'A', axes:'оси 1-4/А-Г', from:[1,'А'], to:[4,'Г'],
+        title:'Аварийное покрытие', cause:'', ref:'ТЗК §3.4' },
+      { id:'DR.2', kind:'roof-slab', cat:'A', axes:'оси 12-18/В-Г', from:[12,'В'], to:[18,'Г'],
+        title:'Аварийное покрытие', cause:'⚠ В тексте КР не упомянуто', ref:'ТЗК §3.4' },
+      { id:'DR.3', kind:'roof-slab', cat:'A', axes:'оси 27-37/А-Г', from:[27,'А'], to:[37,'Г'],
+        title:'Аварийное покрытие', cause:'', ref:'ТЗК §3.4' },
+      { id:'DR.4', kind:'roof-slab', cat:'A', axes:'оси 46-50/В-Г', from:[46,'В'], to:[50,'Г'],
+        title:'Аварийное покрытие', cause:'', ref:'ТЗК §3.4' },
+      { id:'DR.5', kind:'parapet', cat:'A', axes:'надстройка 20-23/В-Г', from:[20,'В'], to:[23,'Г'],
+        title:'АВАРИЙНАЯ НАДСТРОЙКА', cause:'⚠ В тексте КР не упомянута', ref:'ТЗК §3.4' }
+    ],
+    works: [
+      { id:'WR.1', kind:'roof-slab-new', subkind:'new', axes:'оси 1-5/А-Г', from:[1,'А'], to:[5,'Г'],
+        title:'Демонтаж парапетов + монолит. покрытие + рулонная гидроизоляция', ref:'КР · лист 2.5, 3.6' },
+      { id:'WR.2', kind:'roof-slab-new', subkind:'new', axes:'оси 27-38/А-Г', from:[27,'А'], to:[38,'Г'],
+        title:'Демонтаж + монолит. покрытие + рулонная гидроизоляция', ref:'КР · лист 2.5, 3.6' },
+      { id:'WR.3', kind:'roof-slab-new', subkind:'new', axes:'оси 46-53/В-Г', from:[46,'В'], to:[53,'Г'],
+        title:'Демонтаж + монолит. покрытие + рулонная гидроизоляция', ref:'КР · лист 2.5, 3.6' }
+    ]
+  }
+};
+
+const FLOOR_ORDER = ['roof','tech','9','8','7','3','2','1'];
+
+let currentFloor = '8';
+let currentMode = 'tzk';
+let selectedId = null;
+
+/* ═══════════════ ОТРИСОВКА ═══════════════ */
+
+function renderFloorRail() {
+  const rail = document.getElementById('floorRail');
+  rail.innerHTML = FLOOR_ORDER.map(fid => {
+    const f = FLOOR_DATA[fid];
+    const defCount = f.defects.length;
+    const hasA = f.defects.some(d => d.cat === 'A');
+    const markerCls = hasA ? '' : 'partial';
+    const isOn = fid === currentFloor;
+    return `
+      <button class="floor-btn ${isOn?'on':''}" data-floor="${fid}">
+        ${defCount > 0 ? `<span class="fb-marker ${markerCls}"></span>` : ''}
+        ${fid === 'roof' ? 'КР' : fid === 'tech' ? 'ТЭ' : fid}
+        <span class="fb-sub">${defCount} деф.</span>
+      </button>`;
+  }).join('');
+  Array.from(rail.querySelectorAll('.floor-btn')).forEach(btn => {
+    btn.onclick = () => {
+      currentFloor = btn.dataset.floor;
+      selectedId = null;
+      renderAll();
+    };
+  });
+}
+
+function buildPlanBackground() {
+  let svg = '';
+
+  // Подложка
+  svg += `<rect x="${X0}" y="${Y_A}" width="${X_END-X0}" height="${HEIGHT_AG}" fill="#ffffff" stroke="none"/>`;
+
+  // Балконы — типичные для серии 1-464Д на оси Г (с южной стороны)
+  const balconySpans = [
+    [3,5],[8,10],[13,15],[19,21],[25,27],[30,32],[37,39],[44,46],[49,51],[55,57]
+  ];
+  balconySpans.forEach(([a,b]) => {
+    svg += `<rect class="balcony" x="${xa(a)}" y="${Y_G}" width="${(b-a)*STEP_X}" height="14"/>`;
+  });
+
+  // Контур здания
+  svg += `<rect class="outline" x="${X0}" y="${Y_A}" width="${X_END-X0}" height="${HEIGHT_AG}"/>`;
+
+  // Внутренние оси Б, В
+  svg += `<line class="wall-int" x1="${X0}" y1="${Y_B}" x2="${X_END}" y2="${Y_B}" stroke-dasharray="3 5" opacity="0.6"/>`;
+  svg += `<line class="wall-int" x1="${X0}" y1="${Y_V}" x2="${X_END}" y2="${Y_V}"/>`;
+
+  // Поперечные несущие стены каждые 2-3 оси (серия 1-464Д)
+  for (let i = 2; i <= 56; i++) {
+    if (i % 4 === 1 || i % 4 === 0 || i === 14 || i === 28 || i === 42) {
+      svg += `<line class="wall-cross" x1="${xa(i)}" y1="${Y_A}" x2="${xa(i)}" y2="${Y_G}" stroke-dasharray="3 4" opacity="0.45"/>`;
+    } else {
+      svg += `<line x1="${xa(i)}" y1="${Y_A}" x2="${xa(i)}" y2="${Y_G}" stroke="var(--border)" stroke-width="0.4" opacity="0.6"/>`;
+    }
+  }
+
+  // Лестничные клетки — между подъездами на осях 14, 28, 42 (4 подъезда)
+  const stairAxes = [14, 28, 42];
+  stairAxes.forEach(n => {
+    const sx = xa(n) - 22, sw = 44;
+    svg += `<rect class="stair-fill" x="${sx}" y="${Y_B+3}" width="${sw}" height="${Y_V-Y_B-6}"/>`;
+    svg += `<line class="stair-x" x1="${sx+3}" y1="${Y_B+5}" x2="${sx+sw-3}" y2="${Y_V-5}"/>`;
+    svg += `<line class="stair-x" x1="${sx+sw-3}" y1="${Y_B+5}" x2="${sx+3}" y2="${Y_V-5}"/>`;
+    // Лифт
+    svg += `<rect class="lift-fill" x="${sx+sw/2-9}" y="${Y_A+8}" width="18" height="18"/>`;
+  });
+
+  // Подписи поперечных осей (каждая 4-я + 1, 57)
+  for (let i = 1; i <= 57; i++) {
+    if (i === 1 || i === 57 || i % 4 === 0 || i % 4 === 1) {
+      const x = xa(i);
+      svg += `<line class="axis-line" x1="${x}" y1="${X_AXIS_LABEL_Y+8}" x2="${x}" y2="${Y_A}"/>`;
+      svg += `<circle class="axis-marker" cx="${x}" cy="${X_AXIS_LABEL_Y}" r="7.5"/>`;
+      svg += `<text class="axis-label axis-label-r" x="${x}" y="${X_AXIS_LABEL_Y}">${i}</text>`;
+    }
+  }
+  // Подписи продольных осей
+  ['А','Б','В','Г'].forEach(L => {
+    const y = Y_OF[L];
+    svg += `<line class="axis-line" x1="${Y_AXIS_LABEL_X+8}" y1="${y}" x2="${X0}" y2="${y}"/>`;
+    svg += `<circle class="axis-marker" cx="${Y_AXIS_LABEL_X}" cy="${y}" r="7.5"/>`;
+    svg += `<text class="axis-label axis-label-r" x="${Y_AXIS_LABEL_X}" y="${y}">${L}</text>`;
+  });
+
+  // Подъезды
+  const sectionSpans = [[1,14,'Подъезд 1'],[14,28,'Подъезд 2'],[28,42,'Подъезд 3'],[42,57,'Подъезд 4']];
+  sectionSpans.forEach(([a,b,name],i) => {
+    if (i > 0) {
+      svg += `<line class="section-divider" x1="${xa(a)}" y1="${Y_A-10}" x2="${xa(a)}" y2="${Y_G+22}"/>`;
+    }
+    svg += `<text class="section-label" x="${(xa(a)+xa(b))/2}" y="${Y_G+30}">${name}</text>`;
+  });
+
+  // Стрелка севера
+  svg += `
+    <g transform="translate(${X_END+15}, 50)">
+      <text class="compass" x="0" y="0">С</text>
+      <line x1="6" y1="-3" x2="6" y2="22" stroke="var(--text-2)" stroke-width="1.4" marker-end="url(#arr)"/>
+    </g>
+    <defs>
+      <marker id="arr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="var(--text-2)"/>
+      </marker>
+    </defs>
+  `;
+
+  return svg;
+}
+
+function buildZones(items, isWork) {
+  return items.map(item => {
+
+    if (item.kind === 'balcony' || item.kind === 'balcony-restore') {
+      // Балконы рисуем выступающими за линию Г
+      const x1 = xa(item.from[0]), x2 = xa(item.to[0]);
+      const cls = isWork ? 'zone-kr-new' : 'zone-balcony-defect';
+      return `<rect class="zone ${cls}" x="${x1}" y="${Y_G}" width="${x2-x1+5}" height="14" data-id="${item.id}"/>`;
+    }
+
+    if (item.kind === 'parapet') {
+      // Надстройка 20-23/В-Г - выступает над основным контуром
+      const x1 = xa(item.from[0]), x2 = xa(item.to[0]);
+      return `<rect class="zone zone-cat-a" x="${x1}" y="${Y_A-12}" width="${x2-x1}" height="14" data-id="${item.id}" stroke-width="1.5"/>`;
+    }
+
+    // Стены наружные - тонкая зона у соответствующей продольной оси
+    if (item.kind === 'wall' || item.kind === 'wall-new') {
+      const x1 = xa(item.from[0]), x2 = xa(item.to[0]);
+      const y = Y_OF[item.from[1]];
+      const cls = isWork ? 'zone-kr-new' : 'zone-cat-a';
+      return `<rect class="zone ${cls}" x="${x1}" y="${y-4}" width="${x2-x1+1}" height="8" data-id="${item.id}"/>`;
+    }
+
+    // Внутренние стены - вертикальная зона между осями
+    if (item.kind === 'wall-int') {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      const cls = isWork ? 'zone-kr-new' : 'zone-cat-a';
+      let w = r.w, h = r.h;
+      if (w < 6) w = 6;
+      if (h < 6) h = 6;
+      // Делаем внутренние более прозрачными
+      return `<rect class="zone ${cls}" x="${r.x}" y="${r.y}" width="${w}" height="${h}" opacity="0.7" data-id="${item.id}"/>`;
+    }
+
+    // Тип 1 / Тип 2 / Тип 3 - специальные классы
+    if (item.kind === 'wall-type1') {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      return `<rect class="zone zone-kr-type1" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" data-id="${item.id}"/>`;
+    }
+    if (item.kind === 'wall-type2') {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      return `<rect class="zone zone-kr-type2" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" data-id="${item.id}"/>`;
+    }
+    if (item.kind === 'wall-type3') {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      return `<rect class="zone zone-kr-type3" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" data-id="${item.id}"/>`;
+    }
+
+    // Плиты перекрытия / покрытия
+    if (item.kind === 'slab' || item.kind === 'slab-new' || item.kind === 'roof-slab' || item.kind === 'roof-slab-new') {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      const cls = isWork ? 'zone-kr-new' : 'zone-slab-defect';
+      let w = r.w, h = r.h;
+      if (w < 8) w = 8;
+      if (h < 8) h = 8;
+      return `<rect class="zone ${cls}" x="${r.x}" y="${r.y}" width="${w}" height="${h}" data-id="${item.id}"/>`;
+    }
+
+    // Лестничный пролёт
+    if (item.kind === 'stairs-new') {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      return `<rect class="zone zone-kr-new" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" data-id="${item.id}" stroke-width="2"/>`;
+    }
+
+    return '';
+  }).join('');
+}
+
+function buildMarkers(items, isWork) {
+  return items.map(item => {
+    let cx, cy;
+
+    if (item.kind === 'balcony' || item.kind === 'balcony-restore') {
+      cx = (xa(item.from[0]) + xa(item.to[0])) / 2 + 2;
+      cy = Y_G + 7;
+    } else if (item.kind === 'parapet') {
+      cx = (xa(item.from[0]) + xa(item.to[0])) / 2;
+      cy = Y_A - 5;
+    } else if (item.kind === 'wall' || item.kind === 'wall-new') {
+      cx = (xa(item.from[0]) + xa(item.to[0])) / 2;
+      cy = Y_OF[item.from[1]];
+      // Для стен сверху (А) - маркер сверху, снизу (Г) - снизу
+      if (item.from[1] === 'А') cy -= 12;
+      else if (item.from[1] === 'Г') cy += 12;
+    } else {
+      const r = rect(item.from[0], item.to[0], item.from[1], item.to[1]);
+      cx = r.x + r.w/2;
+      cy = r.y + r.h/2;
+    }
+
+    const num = (item.id.match(/(\d+)$/) || ['?'])[0];
+    const cls = isWork ? 'marker kr' : 'marker';
+    const sel = item.id === selectedId ? ' selected' : '';
+    return `
+      <g class="${cls}${sel}" data-id="${item.id}">
+        <circle cx="${cx}" cy="${cy}" r="9"/>
+        <text x="${cx}" y="${cy}">${num}</text>
+      </g>`;
+  }).join('');
+}
+
+function renderPlan() {
+  const f = FLOOR_DATA[currentFloor];
+  const svg = document.getElementById('planSvg');
+  let content = buildPlanBackground();
+
+  let zonesHtml = '', markersHtml = '';
+  if (currentMode === 'tzk' || currentMode === 'both') {
+    zonesHtml += buildZones(f.defects, false);
+    markersHtml += buildMarkers(f.defects, false);
+  }
+  if (currentMode === 'kr' || currentMode === 'both') {
+    zonesHtml += buildZones(f.works, true);
+    markersHtml += buildMarkers(f.works, true);
+  }
+
+  svg.innerHTML = content + zonesHtml + markersHtml;
+
+  Array.from(svg.querySelectorAll('.zone, .marker')).forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      selectedId = el.dataset.id;
+      renderAll();
+    });
+  });
+}
+
+function detCardHtml(item, isWork) {
+  let cls, catLetter, catText;
+  if (!isWork) {
+    cls = 'tzk'; catLetter = 'A'; catText = 'Авар.';
+  } else {
+    if (item.subkind === 'type1') { cls = 'kr-type1'; catLetter = 'T1'; catText = 'Тип 1'; }
+    else if (item.subkind === 'type2') { cls = 'kr-type2'; catLetter = 'T2'; catText = 'Тип 2'; }
+    else if (item.subkind === 'type3') { cls = 'kr-type3'; catLetter = 'T3'; catText = 'Тип 3'; }
+    else { cls = 'kr-new'; catLetter = 'N'; catText = 'Новое'; }
+  }
+  const isActive = item.id === selectedId;
+  return `
+    <div class="det-card ${cls} ${isActive?'active':''}" data-id="${item.id}">
+      <div class="det-row1">
+        <span class="det-num">${item.id}${isWork?' · КР':' · ТЗК'}</span>
+        <span class="det-cat ${catLetter}">${catText}</span>
+      </div>
+      <div class="det-name">${item.title}</div>
+      <span class="det-axes">${item.axes}</span>
+      ${item.cause ? `<div class="det-cause">Причина: ${item.cause}</div>` : ''}
+      <div class="det-ref">${item.ref}</div>
+    </div>`;
+}
+
+function renderDetails() {
+  const f = FLOOR_DATA[currentFloor];
+  const list = document.getElementById('detList');
+  const showTzk = currentMode === 'tzk' || currentMode === 'both';
+  const showKr  = currentMode === 'kr'  || currentMode === 'both';
+
+  let cards = '';
+  if (showTzk) cards += f.defects.map(d => detCardHtml(d,false)).join('');
+  if (showKr)  cards += f.works.map(w => detCardHtml(w,true)).join('');
+
+  if (!cards) {
+    list.innerHTML = `
+      <div class="det-empty">
+        <div class="det-empty-i">○</div>
+        <div class="det-empty-t">Позиций нет</div>
+        <div class="det-empty-h">Переключи режим выше</div>
+      </div>`;
+  } else {
+    list.innerHTML = cards;
+    Array.from(list.querySelectorAll('.det-card')).forEach(card => {
+      card.addEventListener('click', () => {
+        selectedId = card.dataset.id;
+        renderAll();
+      });
+    });
+  }
+
+  const total = (showTzk?f.defects.length:0) + (showKr?f.works.length:0);
+  document.getElementById('detCount').textContent = total;
+}
+
+function renderToolbar() {
+  const f = FLOOR_DATA[currentFloor];
+  document.getElementById('stFloor').innerHTML = `${f.label}<span class="sm">${f.elev}</span>`;
+  document.getElementById('stDef').textContent = f.defects.length;
+  document.getElementById('stWork').textContent = f.works.length;
+
+  let cov = 0;
+  if (f.defects.length === 0) cov = 100;
+  else {
+    const baseCov = Math.min(95, Math.round((f.works.length / Math.max(1, f.defects.length)) * 50 + 50));
+    // Если есть дефекты с пометкой "не упомянуто в КР"
+    const hasUnreferenced = f.defects.some(d => d.cause && d.cause.includes('не упомянут'));
+    cov = hasUnreferenced ? Math.max(60, baseCov - 15) : baseCov;
+  }
+  const covEl = document.getElementById('stCov');
+  if (cov >= 80) {
+    covEl.style.color = 'var(--green)';
+    covEl.innerHTML = `${cov}%<span class="sm">соответствие</span>`;
+  } else if (cov >= 50) {
+    covEl.style.color = 'var(--amber)';
+    covEl.innerHTML = `${cov}%<span class="sm">частично</span>`;
+  } else {
+    covEl.style.color = 'var(--red)';
+    covEl.innerHTML = `${cov}%<span class="sm">низкое</span>`;
+  }
+
+  document.getElementById('canvasTitle').textContent = f.label;
+  document.getElementById('canvasElev').textContent = f.elev;
+}
+
+function renderAll() {
+  Array.from(document.querySelectorAll('.floor-btn')).forEach(btn => {
+    btn.classList.toggle('on', btn.dataset.floor === currentFloor);
+  });
+  renderToolbar();
+  renderPlan();
+  renderDetails();
+}
+
+Array.from(document.querySelectorAll('.mode-btn')).forEach(btn => {
+  btn.addEventListener('click', () => {
+    Array.from(document.querySelectorAll('.mode-btn')).forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    currentMode = btn.dataset.mode;
+    selectedId = null;
+    renderAll();
+  });
+});
+
+renderFloorRail();
+renderAll();
+</script>
+
+</body>
+</html>
